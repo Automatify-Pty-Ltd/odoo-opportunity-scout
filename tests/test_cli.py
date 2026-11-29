@@ -15,7 +15,7 @@ from _audit_common import calculate, check_config, rating, read_json, render, wr
 def sample_patch():
     source = {'id': 'S1', 'title': 'Synthetic process demonstration', 'url': '', 'method': 'provided', 'status': 'read', 'accessed': '2026-11-29', 'published': None, 'note': 'Test input, not a real company.', 'evidence_files': ['evidence/process.txt'], 'failure': None, 'user_feedback': None}
     finding = {'id': 'G1', 'status': 'observed', 'summary': 'A synthetic customer must enter the same details twice.', 'effect': 'Repeated entry in the tested process.', 'limitations': 'Synthetic demonstration only.', 'severity': 'medium', 'source_ids': ['S1']}
-    opportunity = {'id': 'O1', 'summary': 'Reuse customer details', 'root_cause': 'duplicate-form-records', 'task': 'Customer completes two forms.', 'current_steps': 'First form, then a second form.', 'works': 'Both forms accept input.', 'finding_ids': ['G1'], 'hypothesis_ids': [], 'source_ids': ['S1'], 'benefit_score': 6, 'benefit_reason': 'Recurring repeated work in the synthetic scenario.', 'confidence': 'medium', 'confidence_reason': 'The task is demonstrated; volume is an assumption.', 'alternatives': ['Separate forms may serve different purposes.'], 'next_check': 'Confirm frequency and whether details can be reused.'}
+    opportunity = {'id': 'O1', 'question_ids': ['Q04'], 'confidence_finding_id': 'G1', 'affected_area': 'Customer registration forms', 'benefit_example': '', 'summary': 'Reuse customer details', 'root_cause': 'duplicate-form-records', 'task': 'Customer completes two forms.', 'current_steps': 'First form, then a second form.', 'works': 'Both forms accept input.', 'finding_ids': ['G1'], 'hypothesis_ids': [], 'source_ids': ['S1'], 'benefit_score': 6, 'benefit_reason': 'Recurring repeated work in the synthetic scenario.', 'confidence': 'medium', 'confidence_reason': 'The task is demonstrated; volume is an assumption.', 'alternatives': ['Separate forms may serve different purposes.'], 'next_check': 'Confirm frequency and whether details can be reused.'}
     rec = {'id': 'R1', 'title': 'Reuse the saved details', 'why': 'Addresses G1 by removing repeated entry.', 'opportunity_id': 'O1', 'finding_ids': ['G1'], 'hypothesis_ids': [], 'source_ids': ['S1'], 'benefit_score': 6, 'confidence': 'medium', 'estimates': {'effort_hours': 2, 'setup_cost': 0, 'elapsed_days': 1}, 'estimate_basis': 'Illustrative test estimates, not a quote.', 'resources': ['Existing form administrator'], 'dependencies': [], 'options': ['Check current form settings first.'], 'success_measure': 'Customers enter the details once.'}
     return {'questions': [{'id': 'Q04', 'perspective': 'Repeated entry', 'task': 'Complete the two forms', 'reason': 'A supplied demonstration indicates repeated work.', 'result': 'Repeated entry was demonstrated; volume remains unknown.'}], 'sources': [source], 'findings': [finding], 'opportunities': [opportunity], 'recommendations': [rec], 'website': [{'id': 'W1', 'result': 'limited', 'tasks': ['Understand form instructions'], 'source_ids': ['S1'], 'finding_ids': ['G1'], 'note': 'Instructions do not explain why details repeat.'}], 'narrative': {'scope_reason': 'Only the supplied synthetic process is being tested.', 'business_context': 'Synthetic wholesale company serving retailers.', 'main_reason': 'A demonstrated repeated task supports a possible improvement.', 'deferred': ['Internal data transfer not tested.'], 'follow_up': []}}
 
@@ -100,6 +100,62 @@ class AuditCLI(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'template'):
                     render(data, self.run_dir)
 
+    def test_report_explains_itself_and_opportunity_perspectives(self):
+        data = self.populated()
+        self.command('calculate_audit.py', self.run_dir)
+        self.command('render_report.py', self.run_dir)
+        report = (self.run_dir / 'report.md').read_text()
+        self.assertLess(report.index('## What this report is'), report.index('## Opportunity Score'))
+        self.assertIn('- **Confidence in this assessment:** Medium.', report)
+        self.assertIn('- **What was examined:** Repeated entry', report)
+        self.assertIn('**Perspectives used:** Repeated entry', report)
+        self.assertIn('**What was found:** A synthetic customer', report)
+        self.assertIn('**Where the change belongs:** Customer registration forms', report)
+        self.update({'opportunities': [{'id': 'O1', 'affected_area': ''}]})
+        self.command('calculate_audit.py', self.run_dir)
+        self.assertIn('affected_area', self.command('render_report.py', self.run_dir, success=False))
+        self.update({'opportunities': [{'id': 'O1', 'affected_area': 'Customer registration forms'}]})
+        self.assertNotIn('focused (user selected)', report)
+        self.update({'opportunities': [{'id': 'O1', 'question_ids': []}]})
+        self.command('calculate_audit.py', self.run_dir)
+        self.assertIn('question_ids', self.command('render_report.py', self.run_dir, success=False))
+
+    def test_report_describes_inputs_and_uncalculated_actions_honestly(self):
+        data = self.populated()
+        for website in data['website']:
+            website.update(result='unknown', tasks=[], source_ids=[], finding_ids=[], note='Not assessed from supplied records.')
+        data['recommendations'][0]['benefit_score'] = None
+        data['recommendations'][0]['estimates'] = {'effort_hours': None, 'setup_cost': None, 'elapsed_days': None}
+        write_json(self.run_dir / 'audit.json', data)
+        self.command('calculate_audit.py', self.run_dir)
+        self.command('render_report.py', self.run_dir)
+        report = (self.run_dir / 'report.md').read_text()
+        self.assertIn('This report examines information supplied for the review', report)
+        self.assertNotIn("This report checks a company's website", report)
+        self.assertIn('No numerical priority was calculated', report)
+        self.assertNotIn('The order balances likely benefit', report)
+        self.assertIn('No website task was assessed', report)
+        self.assertNotIn('Readability and access (W4)', report)
+        self.assertNotIn('1 scored improvements', report)
+
+    def test_confidence_uses_chosen_issue_not_first_context_record(self):
+        data = self.populated()
+        context = dict(data['findings'][0], id='G2', summary='A background record lists customer name and address.')
+        data['findings'].insert(0, context)
+        data['opportunities'][0]['finding_ids'] = ['G2', 'G1']
+        data['opportunities'][0]['confidence_finding_id'] = 'G1'
+        write_json(self.run_dir / 'audit.json', data)
+        self.command('calculate_audit.py', self.run_dir)
+        self.command('render_report.py', self.run_dir)
+        header = (self.run_dir / 'report.md').read_text().split('## 1.')[0]
+        self.assertIn('A synthetic customer must enter the same details twice', header)
+        self.assertNotIn(context['summary'], header)
+        self.assertIn('Synthetic process demonstration', header)
+        self.assertIn('- **Information used:** 1 supplied record:', header)
+        self.update({'opportunities': [{'id': 'O1', 'confidence_finding_id': None}]})
+        self.command('calculate_audit.py', self.run_dir)
+        self.assertIn('confidence_finding_id', self.command('render_report.py', self.run_dir, success=False))
+
     def test_below_minimum_needs_scope_reason(self):
         data = self.populated()
         data['narrative']['scope_reason'] = ''
@@ -121,6 +177,10 @@ class AuditCLI(unittest.TestCase):
         self.assertEqual([q['id'] for q in data['questions']], ['Q02', 'Q03'])
         self.assertIn('Q01', data['narrative']['deferred'][0])
         self.assertEqual(result['sources_remaining'], 5)
+        self.update({'narrative': {'deferred': ['A clearer explanation of unexamined work.']}})
+        deferred = read_json(self.run_dir / 'audit.json')['narrative']['deferred']
+        self.assertTrue(any(line.startswith('Q01:') for line in deferred))
+        self.assertIn('A clearer explanation of unexamined work.', deferred)
 
     def test_record_scaffold_and_planned_source(self):
         scaffold = self.command('update_audit.py', '--template', 'opportunities')
@@ -146,7 +206,7 @@ class AuditCLI(unittest.TestCase):
         fragments = set(re.findall(r'\]\(#([^)]+)\)', report))
         self.assertTrue(fragments <= anchors, fragments - anchors)
         self.assertIn('prerequisites: None', report)
-        self.assertEqual(report.count('Synthetic process demonstration'), 1)
+        self.assertEqual(len(re.findall(r'<a id="([^"]+)"', report)), len(anchors))
         self.assertIn('10 × 1 earned points / 2 available points', report)
 
     def test_boundaries(self):

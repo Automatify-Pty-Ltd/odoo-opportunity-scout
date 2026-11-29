@@ -1,57 +1,42 @@
 # Saving audit data
 
-Read when creating or updating an audit. Commands below use the prepared Python interpreter and scripts from the installed skill directory. Paths returned by `init_audit.py` are absolute. The contract is [audit.schema.json](../assets/audit.schema.json).
+Use the prepared Python interpreter. [audit.schema.json](../assets/audit.schema.json) defines fields; generate them instead of retyping:
 
-## Record updates
+```bash
+python3 <skill-dir>/scripts/update_audit.py --template opportunities > patch.json
+python3 <skill-dir>/scripts/update_audit.py <run> --input patch.json
+```
 
-Keep `audit.json` as the shared source for calculations and the report. Write a small patch file, then run `update_audit.py <run> --input patch.json`. Collections merge by stable ID; omitted records are preserved. Generate a new record with `update_audit.py --template opportunities > patch.json` (or another collection), then fill the blank fields with evidence. Every new record must include its schema fields. Existing records accept partial field updates. A rejected batch leaves the saved audit unchanged.
+Replace blank fields with actual observations and judgments. Existing records accept partial updates by ID; omitted records remain. Rejected batches leave saved data unchanged.
 
-| Collection | Record fields |
+| Collection | What to record |
 | --- | --- |
-| `questions` | `id` (Q01–Q32), `perspective`, `task`, `reason`, `result`. |
-| `sources` | `id` (S1…), `title`, `url`, `method`, `status`, `accessed`, `published`, `note`, `evidence_files`, `failure`, `user_feedback`. |
-| `findings` | `id` (G1…), `status`, `summary`, `effect`, `limitations`, `severity`, `source_ids`. |
-| `hypotheses` | `id` (H1…), `summary`, `source_ids`, `alternatives`, `next_check`. |
-| `opportunities` | `id` (O1…), `summary`, `root_cause`, `task`, `current_steps`, `works`, `finding_ids`, `hypothesis_ids`, `source_ids`, `benefit_score`, `benefit_reason`, `confidence`, `confidence_reason`, `alternatives`, `next_check`. |
-| `website` | `id` (W1–W5), `result`, `tasks`, `source_ids`, `finding_ids`, `note`. Initial unknown records already exist. |
-| `recommendations` | `id` (R1…), `title`, `why`, `opportunity_id`, `finding_ids`, `hypothesis_ids`, `source_ids`, `benefit_score`, `confidence`, `estimates`, `estimate_basis`, `resources`, `dependencies`, `options`, `success_measure`. |
+| `questions` | Q01–Q32, perspective, task, selection reason, result or stop reason. |
+| `sources` | S1…, actual title, URL, reading method, dates, result, saved evidence, and any failure. |
+| `findings` | G1…, specific observation, affected task, limitations, severity, source IDs. |
+| `hypotheses` | H1…, possible explanation, source IDs, competing explanations, next check. |
+| `opportunities` | O1…, linked questions/findings, affected process, practical benefit, confidence, and uncertainty. |
+| `website` | W1–W5 already exist. Update tested tasks, evidence, result, and limits. |
+| `recommendations` | R1…, concrete action, linked findings, options, estimates, people, prerequisites, success measure. |
 
-Source methods are `search`, `browser`, or `provided`; statuses are `planned`, `read`, `partial`, `unread`, or `skipped`. Use the actual access date. Published date may be null. Source attempts are preserved; resolve a planned record once, and give a retry a new ID. One search query, page opening, or supplied document uses one slot. Search results are not additional read pages until opened. Scrolling, screenshots, and measurements on the same open page stay within that attempt; reopening or retrying uses a new ID and slot. Skipped reads consume no slot. Do not exceed the ceiling.
+## Meaning and evidence
 
-Evidence paths must name actual files inside `evidence/`. References use IDs, not repeated copies of whole records. Use the same `root_cause` for the same underlying issue; do not score it as multiple opportunities.
+Sources use methods `search`, `browser`, or `provided` and statuses `planned`, `read`, `partial`, `unread`, or `skipped`. Use the actual access date; unknown publication date is null. One query, page opening, or supplied document uses one slot. Unvisited search results add none. Scrolling, screenshots, and measurements on the same open page stay within that attempt. Reopening uses a new ID. Resolve a planned record once; preserve completed attempts. Skipped reads consume no slot.
 
-Findings use `observed`, `reported`, or `unknown`. Severity is `low`, `medium`, `high`, or `critical`. Website results are `no_issue`, `limited`, `failed`, `unknown`, or `not_applicable`; give reasons and tasks. Confidence is `high`, `medium`, or `low`; low-confidence hypotheses remain unscored. Use null for unknown scores and estimates, never zero as a substitute.
+Evidence paths must name existing files inside `evidence/`. Findings use `observed`, `reported`, or `unknown`; severity is `low`, `medium`, `high`, or `critical`. Website results are `no_issue`, `limited`, `failed`, `unknown`, or `not_applicable`.
 
-`estimates` contains `effort_hours`, `setup_cost`, and `elapsed_days`. Express cost in the snapshot currency and state the estimate basis. Prerequisites are recommendation IDs. Explain each option, including current-tool and Odoo alternatives where relevant; cite vendor-document sources. Benefits of preparatory actions may be lower than their parent opportunity. `alternatives` means competing explanations of the observation, not possible fixes; fixes belong in recommendation `options`.
+Each opportunity needs `question_ids` linking its investigation perspectives, `affected_area` naming the page or process, `task`, `current_steps`, and `benefit_reason`. Describe the person, observation, and useful change without relying on IDs. For scored opportunities, `confidence_finding_id` selects the relevant issue from `finding_ids`, not merely the first context record. `confidence_reason` explains remaining uncertainty or verification of benefit. Optional `benefit_example` is a labelled illustration, never invented evidence. `alternatives` means competing explanations; fixes belong in recommendation `options`. Distinct scored opportunities need distinct `root_cause` keys.
 
-## Minimal source patch
+Confidence is `high`, `medium`, or `low`. Low-confidence ideas remain unscored. Use null for unknown scores and estimates. Recommendation `estimates` contains `effort_hours`, `setup_cost` in the saved currency, and `elapsed_days`. State estimate assumptions. Dependencies are recommendation IDs.
 
-```json
-{
-  "sources": [{
-    "id": "S1", "title": "Homepage", "url": "https://example.com/",
-    "method": "browser", "status": "read", "accessed": "2026-11-29",
-    "published": null, "note": "Public homepage inspected.",
-    "evidence_files": ["evidence/home.md"], "failure": null,
-    "user_feedback": null
-  }]
-}
-```
+## Scope changes and pauses
 
-Save `evidence/home.md` before applying this patch. Do not copy the example as an observation; replace it with actual evidence.
+Replace a question with `"defer_questions": [{"id": "Q04", "reason": "Why scope changed"}]` alongside new questions. History and source usage remain. Below the minimum question count, explain early stopping in `narrative.scope_reason`.
 
-To replace a selected question, include `"defer_questions": [{"id": "Q04", "reason": "Why the scope changed"}]` with new question records in the same patch. The old question and reason remain in deferred history; its sources still consume allowance. There is no command to erase research history.
-
-## Pauses and completion
-
-A failure is `unavailable`, `technical`, or `blocked`. Record the actual issue as an unread source with no fabricated user feedback. The audit becomes paused. Ask the user and wait. After a reply, apply only:
+For a tool failure, record an unread source with `failure` set to `unavailable`, `technical`, or `blocked`, and `user_feedback` null. Pause and ask the user. After their reply, apply only:
 
 ```json
-{"user_feedback": {"S1": "Actual user reply and agreed next step"}}
+{"user_feedback": {"S1": "Actual reply and agreed next step"}}
 ```
 
-Unanswered failures remain paused. An alternative or retry is allowed only after user feedback. Resuming does not make the failed source readable.
-
-Update `subject.company` or `subject.outcome` when clarified. `odoo` contains `status` (`uses_odoo`, `not_using_odoo`, `unknown`), `source_ids`, and `note`. `narrative` contains `business_context`, `main_reason`, `deferred` (strings), and `follow_up` records with `question`, `answer`, `resolver`, and `decision`.
-
-If stopping below the configured minimum question count, explain why in `narrative.scope_reason`; final validation requires it. Do not add weak questions just to meet the range. Updates invalidate `derived`. Run calculate, render, then final validation. Config, site, date, and depth are frozen per run; begin a new run for changed limits or currency. Keep the snapshot with the audit for reproducible results. Final validation checks structure and consistency, not the truth of source claims.
+Updates invalidate derived results. Calculate, render, then validate. The run's config stays frozen; changed limits or currency need a new run. Validation checks consistency, not the truth or readability of claims.

@@ -2,20 +2,20 @@
 
 WIP, 29 November 2026. Read once before presenting findings, recommendations, answers, or a report. Use [the template](../assets/report-template.md) for structure and [the checklist](audit-checklist.md) for research and scoring.
 
-1. **Write for a reader with no prior context.** Explain what the business does, who is affected, and which task is being examined. Define necessary terms where first used. Prefer "staff enter the same order twice" to "system fragmentation". Each sentence must make sense without the chat.
+1. **Start by explaining what the report is.** In plain words, say what was checked, what the report helps the reader decide, and what the company does. Assume the reader has not seen the conversation or learned the audit method. Explain necessary terms where first used.
 
-2. **Lead with the result.** Show one overall Opportunity Score, its meaning, confidence, inspected scope, the main reason, and one next action. Reveal supporting opportunities and evidence below. Keep website health separate. Avoid repeating whole explanations across sections. Keep narrative fields to one or two sentences where possible, linking to detail already given.
+2. **Give the result with enough context to understand it.** Explain the score, confidence, and actual scope. Translate depth names into the number and kind of checks performed. A confidence reason must name the issue or task, the evidence, and what remains uncertain. Use a short list for opening metadata. Keep the useful "How to read this report" explanation.
 
-3. **Use evidence instead of adjectives.** Cut "impressive", "outdated", and "poorly managed". Describe the page, element, quote, or measured behavior. Name the source and test conditions. A technology name or visual style alone establishes no operational problem.
+3. **Name the person, task, and place.** Each opportunity must identify its investigation perspective and relevant website page, form, element, or internal process. Replace "align the two copies" with the names of the pages and what must agree. IDs help readers follow evidence; they do not replace an explanation.
 
-4. **Keep facts and possibilities distinct.** Label observations, attributed reports, hypotheses, and unknowns. Explain what would confirm a hypothesis. An unread page is unread, never missing. Show where observation stops and which conclusions an evidence gap affects. Do not infer absent internal capabilities from absent public content.
+4. **Describe evidence and its limits directly.** Prefer "The terms page and account form describe the fee differently" to "the wording difference is clear". Avoid unexplained "supported", "observed routes", and "selected public tasks". Distinguish what was seen, reported, inferred, and unknown. An unread page is unread, never missing. Public appearance does not establish internal operations.
 
-5. **Use plain words and readable sentences.** Write "use", "helps", and "is". Keep one main idea per sentence. Avoid forced groups of three, decorative metaphors, and "not just X, but Y". Use short paragraphs, sentence-case headings, and tables for comparisons. Use periods or commas instead of em dashes.
+5. **Explain the practical benefit.** Say who could complete which task more easily and how. Use a short example when useful, clearly labelled as an illustration. Keep possible benefits separate from measured results. Preserve uncertainty without filling the report with repetitive disclaimers.
 
-6. **Make recommendations concrete.** Connect each action to a finding. Explain the benefit, what already works, and what must be confirmed. Compare suitable current-tool changes with relevant Odoo options. State estimate assumptions, cost inclusions, and dependencies. Expected savings are not measured results.
+6. **Make the first action and recommendations specific.** Explain the change, where it belongs, and why it comes first. Compare suitable current-tool changes with relevant Odoo options. State estimate assumptions and prerequisites. Do not imply that an audit authorises implementation or contacting others.
 
-7. **Keep attribution and limits visible.** Link claims to sources. External benchmarks are not measurements of this business. Describe only tools, access, and files actually used. Keep framework commentary and outreach scripts out of the report. Remove template fields and authoring notes before delivery.
+7. **Use readable, economical language.** Write "use", "helps", and "is". Keep one main idea per sentence. Use short paragraphs, sentence-case headings, lists, and comparison tables. Cut promotional adjectives, forced triples, em dashes, repeated explanations, and generic closers. Keep narrative fields to one or two sentences where possible.
 
-8. **End with useful work.** Name the next check, change, or unresolved decision. Cut generic closing offers, praise, and optimistic summaries.
+8. **Make evidence easy to follow.** Link claims to sources and show actual access limits. External benchmarks are not measurements of this business. Describe only work and files that exist. Keep framework commentary and outreach scripts out of the report.
 
-Before delivery, ask: could a new reader understand the result and its limits? Can each recommendation be traced to evidence? Rewrite anything the reader would have to decode.
+Before delivery, read every section without following its IDs. Can a new reader identify the person, task, location, observation, and possible benefit? Then check the evidence links. Rewrite anything whose meaning the reader would have to guess.

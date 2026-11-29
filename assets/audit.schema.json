@@ -455,7 +455,8 @@
         },
         "confidence_reason": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "Explain what is still uncertain about likely benefit, or what verifies its scale. Name the specific issue rather than using unexplained shorthand."
         },
         "alternatives": {
           "type": "array",
@@ -465,6 +466,30 @@
         },
         "next_check": {
           "type": "string"
+        },
+        "question_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^Q[0-9]+$"
+          },
+          "uniqueItems": true
+        },
+        "affected_area": {
+          "type": "string",
+          "description": "Name the website page, form, element, or business process where this change belongs."
+        },
+        "benefit_example": {
+          "type": "string",
+          "description": "Optional illustrative customer or staff example. Do not present it as a measured event."
+        },
+        "confidence_finding_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^G[0-9]+$",
+          "description": "The specific finding that explains confidence in the scored improvement. Select the relevant issue, not merely the first context record."
         }
       },
       "required": [

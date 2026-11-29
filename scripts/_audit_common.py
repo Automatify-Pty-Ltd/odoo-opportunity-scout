@@ -137,6 +137,16 @@ def validate(data, run, final=False, calculated=False):
             raise ValueError(f'{finding["id"]}: finding needs a readable supporting source')
     causes = set()
     for opportunity in data['opportunities']:
+        if not set(opportunity.get('question_ids', [])) <= set(ids['questions']):
+            raise ValueError(f'{opportunity["id"]}: question_ids must refer to selected questions')
+        if final and any(not opportunity.get(field, '').strip() for field in ('affected_area', 'task', 'current_steps', 'benefit_reason')):
+            raise ValueError(f'{opportunity["id"]}: explain affected_area, task, current_steps, and benefit_reason for a new reader')
+        if final and not opportunity.get('question_ids'):
+            raise ValueError(f'{opportunity["id"]}: link the opportunity to its investigation perspectives with question_ids')
+        if opportunity.get('confidence_finding_id') is not None and opportunity['confidence_finding_id'] not in opportunity['finding_ids']:
+            raise ValueError(f'{opportunity["id"]}: confidence_finding_id must identify its relevant finding')
+        if final and opportunity['benefit_score'] is not None and not opportunity.get('confidence_finding_id'):
+            raise ValueError(f'{opportunity["id"]}: select confidence_finding_id to explain the confidence basis')
         if opportunity['benefit_score'] is not None:
             if opportunity['confidence'] == 'low' or not opportunity['finding_ids'] or not opportunity['benefit_reason'].strip():
                 raise ValueError(f'{opportunity["id"]}: scored benefit needs supported findings, a reason, and non-low confidence')
@@ -320,7 +330,8 @@ def update_audit(args):
                 if key == 'subject' and not set(value) <= {'company', 'outcome'}:
                     raise ValueError('Only subject company and outcome may change')
                 if key == 'narrative' and 'deferred' in value:
-                    value = dict(value, deferred=list(dict.fromkeys(data['narrative']['deferred'] + value['deferred'])))
+                    history = [item for item in data['narrative']['deferred'] if re.match(r'^Q[0-9]+: ', item)]
+                    value = dict(value, deferred=list(dict.fromkeys(history + value['deferred'])))
                 data[key] = merge(data[key], value)
         data['status'] = 'paused' if unresolved(data) else 'in_progress'
     data['derived'] = None
@@ -357,20 +368,32 @@ def render(data, run):
     result = data['derived'] or calculate(data)
     subject = data['subject']
     recs = {r['id']: r for r in data['recommendations']}
+    questions = {q['id']: q for q in data['questions']}
+    scope = data['config']['audit_depths'][data['depth']]
+    topics = ', '.join(q['perspective'] for q in data['questions']) or 'No completed check recorded'
+    read_sources = [source for source in data['sources'] if source['status'] in ('read', 'partial') and source['failure'] is None]
+    source_names = ', '.join(source['title'] for source in read_sources[:3])
+    if len(read_sources) > 3:
+        source_names += f", and {len(read_sources) - 3} other sources listed in section 8"
+    review_scope = topics + '.'
+    source_scope = (f"{len(read_sources)} {('supplied record' if len(read_sources) == 1 else 'supplied records') if all(source['method'] == 'provided' for source in read_sources) else ('source' if len(read_sources) == 1 else 'sources')}: {source_names}." if read_sources else 'No source could be read; see the access limits in section 4.')
+    if data['narrative'].get('scope_reason'):
+        review_scope += ' Reason for the narrower scope: ' + data['narrative']['scope_reason']
     ordered = [recs[r['id']] for r in result['recommendations']]
     contributor_rows = [[o['id'] + ': ' + o['summary'], refs(o['finding_ids'] + o['hypothesis_ids']), score(o['benefit_score']), o['confidence'] + ': ' + o['confidence_reason']] for o in data['opportunities']]
-    first = ordered[0]['title'] if ordered else 'Resolve the recorded evidence gaps before selecting implementation work.'
+    first = ordered[0]['title'] if ordered else 'No specific change is recommended from this review.'
     if ordered and ordered[0]['confidence'] == 'low':
         first = 'Confirm ' + refs(ordered[0]['hypothesis_ids']) + ' before deciding on ' + ordered[0]['title']
     opportunity_details = []
     for o in data['opportunities']:
         opportunity_details.append(f"<a id=\"{o['id'].lower()}\"></a>\n\n### {text(o['id'])}. {text(o['summary'])}\n\n" + '\n\n'.join(f'**{label}:** {text(value or "Not established")}' for label, value in [
-            ('Task and people', o['task']), ('Current steps', o['current_steps']), ('What already works', o['works']), ('Evidence', refs(o['finding_ids'] + o['hypothesis_ids'] + o['source_ids'])), ('Possible benefit', o['benefit_reason']), ('Other explanations', '\n'.join(o['alternatives'])), ('Next check', o['next_check'])]))
+            ('Perspectives used', '\n'.join(questions[q]['perspective'] + ': ' + questions[q]['task'] + ' (' + refs([q]) + ')' for q in o.get('question_ids', [])) or 'Not recorded'), ('Where the change belongs', o.get('affected_area', 'Not recorded')), ('Who is affected and what they are doing', o['task']), ('Current steps', o['current_steps']), ('What already works', o['works']), ('What was found', '\n'.join(f['summary'] for f in data['findings'] if f['id'] in o['finding_ids'])), ('Evidence links', refs(o['finding_ids'] + o['hypothesis_ids'] + o['source_ids'])), ('How this could help', o['benefit_reason']), *([('Example (illustration)', o['benefit_example'])] if o.get('benefit_example') else []), ('Other explanations', '\n'.join(o['alternatives'])), ('Next check', o['next_check'])]))
     finding_rows = [[f['id'] + ': ' + f['status'] + ', severity ' + f['severity'], f['summary'] + (' Effect: ' + f['effect'] if f['effect'] else ''), refs(f['source_ids']), f['limitations'] or 'No further limitation recorded'] for f in data['findings']]
     finding_rows += [[h['id'] + ': hypothesis', h['summary'], refs(h['source_ids']), '\n'.join(h['alternatives']) + '\nNext check: ' + h['next_check']] for h in data['hypotheses']]
     area_names = {'W1': 'Information', 'W2': 'Navigation', 'W3': 'Completing actions', 'W4': 'Readability and access', 'W5': 'Reliability'}
+    result_names = {'no_issue': 'No problem found in the checks performed', 'limited': 'Task works, with a problem', 'failed': 'A necessary task failed', 'unknown': 'Not assessed', 'not_applicable': 'Not applicable'}
     points = {'no_issue': '2/2', 'limited': '1/2', 'failed': '0/2', 'unknown': 'unscored', 'not_applicable': 'excluded'}
-    website_rows = [[area_names[w['id']] + ' (' + w['id'] + '): ' + w['result'].replace('_', ' ') + ', ' + points[w['result']], '; '.join(w['tasks']) or 'Not assessed', refs(w['finding_ids'] + w['source_ids']), w['note']] for w in data['website']]
+    website_rows = [[area_names[w['id']] + ' (' + w['id'] + '): ' + result_names[w['result']] + ', ' + points[w['result']], '; '.join(w['tasks']) or 'Not assessed', refs(w['finding_ids'] + w['source_ids']), w['note']] for w in data['website']]
     recommendation_rows, recommendation_details = [], []
     currency = data['config']['currency']
     for derived, rec in zip(result['recommendations'], ordered):
@@ -382,34 +405,56 @@ def render(data, run):
         recommendation_details.append(f"<a id=\"{rec['id'].lower()}\"></a>\n\n### {text(rec['id'])}. {text(rec['title'])}\n\n{text(rec['why'])}\n\n**Options in recommended order:**\n\n{options}\n\n**Estimate basis:** {text(rec['estimate_basis'] or 'Not established')} ({text(currency)} setup costs).\n\n**Ratings and priority:** effort {derived['effort_rating'] or 'unknown'}, cost {derived['cost_rating'] or 'unknown'}, time {derived['time_rating'] or 'unknown'}; priority {priority}.\n\n**Success measure:** {text(rec['success_measure'])}")
     coverage = result['website_coverage']
     contributors = ', '.join(result['contributors']) or 'none'
+    method_names = {'browser': 'Opened in a browser', 'search': 'Search results', 'provided': 'Supplied information'}
+    status_names = {'planned': 'Not yet read', 'read': 'Read', 'partial': 'Partly read', 'unread': 'Could not read', 'skipped': 'Skipped'}
     source_details = []
     for s in data['sources']:
         label = f"{s['id']}: {s['title']}"
         if s['url'].startswith(('https://', 'http://')):
             label += ' ' + s['url']
-        source_details.append([label, s['method'], s['status'] + ', ' + s['accessed'], s['note'] + (f" Failure: {s['failure']}. User feedback: {s['user_feedback'] or 'awaiting response'}." if s['failure'] else '')])
+        source_details.append([label, method_names[s['method']], status_names[s['status']] + ', ' + s['accessed'], s['note'] + (f" Failure: {s['failure']}. User feedback: {s['user_feedback'] or 'awaiting response'}." if s['failure'] else '')])
     source_exceptions = [row for row, source in zip(source_details, data['sources']) if source['status'] != 'read' or source['failure'] is not None]
-    methods = ', '.join(sorted({source['method'] for source in data['sources']})) or 'None'
+    methods = ', '.join(sorted({method_names[source['method']] for source in data['sources']})) or 'None'
     source_coverage = table(['Source attempted', 'Method', 'Result and date', 'Limitation and user feedback'], source_exceptions) if source_exceptions else 'All recorded sources were read. Methods: ' + methods + '. The source register follows in section 8; full attempt notes are saved in audit.json.'
+    inspected_methods = {source['method'] for source in data['sources'] if source['status'] in ('read', 'partial') and source['failure'] is None}
+    inputs = [label for method, label in [('browser', 'website pages'), ('search', 'search results'), ('provided', 'information supplied for the review')] if method in inspected_methods]
+    examined = ', '.join(inputs[:-1]) + ' and ' + inputs[-1] if len(inputs) > 1 else (inputs[0] if inputs else 'the information available for this review')
+    report_purpose = 'This report examines ' + examined + ' to identify problems customers or staff may encounter and changes that could improve daily work. It explains what was found, why it might matter, and which changes to consider first.'
+    has_priorities = any(rec['priority'] is not None for rec in result['recommendations'])
+    if has_priorities:
+        ranking_intro = 'The priority number helps choose what to do first: higher means more potential benefit relative to work, setup cost, and delivery time. Those requirements are each rated from 1 (least demanding) to 5 (most demanding).'
+        ranking_reason = 'The order balances likely benefit against work, setup cost, and delivery time. Required earlier steps come first; equally ranked actions favor less work.'
+    else:
+        ranking_intro = 'These are proposed next steps. No numerical priority was calculated because the benefit or implementation estimates are incomplete.'
+        ranking_reason = 'No numerical comparison is available. Confirm the missing benefit, work, setup-cost, or delivery-time information before choosing implementation work.'
     narrative = data['narrative']
     contributing = [o for o in data['opportunities'] if o['id'] in result['contributors']]
-    confidence_reason = ' '.join(o['id'] + ': ' + o['confidence_reason'] for o in contributing if o['confidence'] == result['headline_confidence']) or 'No supported scored opportunity.'
+    weakest = [o for o in contributing if o['confidence'] == result['headline_confidence']]
+    confidence_reason = weakest[0]['confidence_reason'] if weakest else 'There is not enough information to score the likely benefit of any improvement.'
+    confidence_fact = next((finding['summary'] for finding in data['findings'] if weakest and finding['id'] == weakest[0].get('confidence_finding_id')), '')
+    confidence_meanings = {'high': 'The evidence establishes the problem and its likely business effect.', 'medium': 'There is evidence of a problem, but its business effect is still uncertain.', None: ''}
+    confidence_text = ((result['headline_confidence'] or 'Not enough information').capitalize() + '. ' + confidence_meanings.get(result['headline_confidence'], '') + ' ' + confidence_fact + ' ' + confidence_reason).strip()
+    odoo_text = {'unknown': 'We could not confirm whether this business uses Odoo.', 'uses_odoo': 'The evidence confirms that this business uses Odoo.', 'not_using_odoo': 'The evidence indicates that this business does not use Odoo.'}[data['odoo']['status']]
+    if data['odoo']['source_ids']:
+        odoo_text += ' ' + refs(data['odoo']['source_ids'])
     replacements = {
         '{{COMPANY}}': text(subject['company']),
+        '{{REPORT_PURPOSE}}': text(report_purpose),
         '{{BUSINESS_CUSTOMERS_AND_PURPOSE_IN_TWO_SENTENCES}}': text(narrative['business_context'] or 'Business context not established.') + '\n\nRequested outcome: ' + text(subject['outcome'] or 'Not supplied'),
         '{{SCORE_OR_NOT_SCORED}}': score(result['opportunity_score']),
-        '{{LEVEL_AND_REASON}}': text((result['headline_confidence'] or 'Not established') + ': ' + confidence_reason),
+        '{{LEVEL_AND_REASON}}': text(confidence_text),
         '{{DATE}}': subject['date'],
-        '{{CHOSEN_ROUTE_SELECTED_INVESTIGATIONS_AND_MAIN_LIMIT}}': text(f"{data['depth']} ({'default applied' if data['depth_defaulted'] else 'user selected'}); {len(data['questions'])} selected question{'s' if len(data['questions']) != 1 else ''}; status: {data['status']}. See section 4 for limits." + (' Scope reason: ' + data['narrative']['scope_reason'] if data['narrative'].get('scope_reason') else '')),
+        '{{CHOSEN_ROUTE_SELECTED_INVESTIGATIONS_AND_MAIN_LIMIT}}': text(review_scope),
+        '{{SOURCES_REVIEWED}}': text(source_scope),
         '{{ACTUAL_RUN_DIRECTORY_AND_EVIDENCE_LINK}}': f'`{run}`; [evidence](evidence/)',
         '{{MAIN_REASON_FOR_THE_RESULT}}': text(narrative['main_reason'] or 'Assessment unfinished.'),
         '{{ONE_CONCRETE_NEXT_ACTION}}': text(first),
-        '{{STATUS_AND_SOURCE}}': text(data['odoo']['status'].replace('_', ' ') + ': ' + data['odoo']['note'] + ' Sources: ' + (refs(data['odoo']['source_ids']) if data['odoo']['source_ids'] else 'No confirming source gathered')),
-        '{{TOP_THREE_SCORES_OR_FEWER_THEIR_AVERAGE_AND_CONTRIBUTING_COUNT_OR_REASON_NOT_SCORED}}': text(f"Mean of {len(result['contributors'])} scored opportunities ({contributors}); inputs: " + ', '.join(str(o['benefit_score']) for o in data['opportunities'] if o['id'] in result['contributors']) if result['contributors'] else 'No opportunity has enough supported benefit evidence for a score.'),
+        '{{STATUS_AND_SOURCE}}': text(odoo_text),
+        '{{TOP_THREE_SCORES_OR_FEWER_THEIR_AVERAGE_AND_CONTRIBUTING_COUNT_OR_REASON_NOT_SCORED}}': text(f"Average of {len(result['contributors'])} scored improvement{'s' if len(result['contributors']) != 1 else ''} ({contributors}); input score{'s' if len(result['contributors']) != 1 else ''}: " + ', '.join(str(o['benefit_score']) for o in data['opportunities'] if o['id'] in result['contributors']) if result['contributors'] else 'No opportunity has enough supported benefit evidence for a score.'),
         '{{COVERAGE}}': '',
         '{{AREAS_AND_REASONS}}': '\n'.join('- ' + text(item) for item in narrative['deferred']) or 'No additional deferred areas recorded; scope is limited to selected tasks.',
-        '{{SOURCES_INSPECTED_VERSUS_LIMIT_AND_QUESTIONS_UNFINISHED}}': f"{len([s for s in data['sources'] if s['status'] != 'skipped'])} of {data['config']['audit_depths'][data['depth']]['max_sources']} source slots used; question results are listed above.",
-        '{{NEXT_ACTION_TIES_AND_DEPENDENCIES}}': text(first.rstrip('.')) + '. Priority = benefit / (effort + cost rating + time rating). Prerequisites come first; ties favor lower effort.',
+        '{{SOURCES_INSPECTED_VERSUS_LIMIT_AND_QUESTIONS_UNFINISHED}}': f"{len([s for s in data['sources'] if s['status'] != 'skipped'])} of {data['config']['audit_depths'][data['depth']]['max_sources']} pages or sources recorded; question results are listed above.",
+        '{{NEXT_ACTION_TIES_AND_DEPENDENCIES}}': text(first.rstrip('.')) + '. ' + ranking_reason,
         '{{LINK_TO_SAVED_AUDIT_JSON}}': '[audit.json](audit.json)',
     }
     template = (ROOT / 'assets/report-template.md').read_text(encoding='utf-8')
@@ -418,23 +463,26 @@ def render(data, run):
         replacements['{{SECTION_' + str(number) + '}}'] = content
     # ponytail: repeatable section rendering keeps the report and JSON in agreement.
     section(1, table(['Opportunity', 'Evidence', 'Score', 'Confidence and main unknown'], contributor_rows) + '\n\n**Calculation:** ' + replacements['{{TOP_THREE_SCORES_OR_FEWER_THEIR_AVERAGE_AND_CONTRIBUTING_COUNT_OR_REASON_NOT_SCORED}}'])
-    section(2, '\n\n'.join(opportunity_details) or 'No supported improvement opportunity established in the assessed scope.')
-    section(3, f"**Website health:** {score(result['website_score'])}; {coverage['assessed']} of {coverage['applicable']} applicable areas assessed{' (provisional)' if coverage['provisional'] else ''}. Higher means fewer demonstrated issues within this scope.\n\n" + table(['Area and result', 'Tested tasks', 'Evidence', 'Reason and limits'], website_rows) + '\n\nCalculation: ' + (f"10 × {sum({'no_issue': 2, 'limited': 1, 'failed': 0}.get(w['result'], 0) for w in data['website'])} earned points / {2 * coverage['assessed']} available points = {score(result['website_score'])}. Unknowns are unscored." if coverage['assessed'] else 'Not scored: no area had sufficient evidence.'))
-    section(4, table(['Perspective', 'Question and task', 'Why selected', 'Result or stop reason'], [[q['perspective'], q['id'] + ': ' + q['task'], q['reason'], q['result'] or 'Unfinished'] for q in data['questions']]) + '\n\n**Important areas deferred:**\n\n' + replacements['{{AREAS_AND_REASONS}}'] + '\n\n**Research budget:** ' + replacements['{{SOURCES_INSPECTED_VERSUS_LIMIT_AND_QUESTIONS_UNFINISHED}}'] + '\n\n' + source_coverage)
+    section(2, '\n\n'.join(opportunity_details) or 'No improvement could be identified from the information examined.')
+    if not coverage['assessed']:
+        section(3, 'No website task was assessed in this review, so no website-health score was assigned. The sources and limits are listed in section 4.')
+    else:
+        section(3, f"**Website health:** {score(result['website_score'])}; {coverage['assessed']} of {coverage['applicable']} applicable areas assessed{' (provisional)' if coverage['provisional'] else ''}. Higher means fewer demonstrated issues within this scope.\n\n" + table(['Area and result', 'Tested tasks', 'Evidence', 'Reason and limits'], website_rows) + '\n\nCalculation: ' + (f"10 × {sum({'no_issue': 2, 'limited': 1, 'failed': 0}.get(w['result'], 0) for w in data['website'])} earned points / {2 * coverage['assessed']} available points = {score(result['website_score'])}. Unknowns are unscored." if coverage['assessed'] else 'Not scored: no area had sufficient evidence.'))
+    section(4, table(['Perspective', 'Question and task', 'Why selected', 'What was found or why the check stopped'], [[q['perspective'], q['id'] + ': ' + q['task'], q['reason'], q['result'] or 'Unfinished'] for q in data['questions']], [q['id'] for q in data['questions']]) + '\n\n**Important areas deferred:**\n\n' + replacements['{{AREAS_AND_REASONS}}'] + '\n\n**Research budget:** ' + replacements['{{SOURCES_INSPECTED_VERSUS_LIMIT_AND_QUESTIONS_UNFINISHED}}'] + '\n\n' + source_coverage)
     section(5, table(['ID and status', 'Finding or hypothesis', 'Evidence', 'What remains unknown'], finding_rows, [r['id'] for r in data['findings'] + data['hypotheses']]))
-    section(6, table(['Rank', 'Action and findings', 'Benefit', 'Effort, cost, time', 'People and prerequisites'], recommendation_rows) + '\n\n**Start here and ranking reason:** ' + replacements['{{NEXT_ACTION_TIES_AND_DEPENDENCIES}}'] + '\n\n' + '\n\n'.join(recommendation_details))
-    section(7, table(['Question', 'Answer or needed evidence', 'Resolver', 'Decision affected'], [[r['question'], r['answer'] or 'Open', r['resolver'], r['decision']] for r in narrative['follow_up']]) if narrative['follow_up'] else 'No additional answers recorded; opportunity-specific next checks appear in section 2.')
+    section(6, ranking_intro + '\n\n' + table(['Rank', 'Action and findings', 'Benefit', 'Effort, cost, time', 'People and prerequisites'], recommendation_rows) + '\n\n**Why this action comes first:** ' + replacements['{{NEXT_ACTION_TIES_AND_DEPENDENCIES}}'] + '\n\n' + '\n\n'.join(recommendation_details))
+    section(7, table(['Question', 'Answer or needed evidence', 'Who or what can answer it', 'Decision affected'], [[r['question'], r['answer'] or 'Open', r['resolver'], r['decision']] for r in narrative['follow_up']]) if narrative['follow_up'] else 'No additional answers recorded; opportunity-specific next checks appear in section 2.')
     source_rows = []
     for source in data['sources']:
         title = '[' + source['title'].replace('[', '').replace(']', '') + '](' + source['url'] + ')' if source['url'].startswith(('http://', 'https://')) else source['title']
         saved = ' '.join('[saved evidence](' + filename.replace(' ', '%20') + ')' for filename in source['evidence_files'])
         supports = [r['id'] for collection in ('findings', 'hypotheses', 'opportunities', 'recommendations') for r in data[collection] if source['id'] in r.get('source_ids', [])]
-        source_rows.append([source['id'] + ': ' + title + ' ' + saved, source['method'] + ', ' + source['status'], 'Published: ' + (source['published'] or 'unknown') + '; accessed: ' + source['accessed'], refs(supports) if supports else 'Context or discovery only'])
-    section(8, table(['Source', 'Method and result', 'Dates', 'Supports'], source_rows, [source['id'] for source in data['sources']]) + '\n\n**Structured findings and scores:** [audit.json](audit.json)\n\n[Saved evidence folder](evidence/)')
+        source_rows.append([source['id'] + ': ' + title + ' ' + saved, method_names[source['method']] + ', ' + status_names[source['status']], 'Published: ' + (source['published'] or 'unknown') + '; accessed: ' + source['accessed'], refs(supports) if supports else 'Context or discovery only'])
+    section(8, table(['Source', 'How it was read', 'Dates', 'Where it is used in this report'], source_rows, [source['id'] for source in data['sources']]) + '\n\n**Structured findings and scores:** [audit.json](audit.json)\n\n[Saved evidence folder](evidence/)')
     urgent = [f for f in data['findings'] if f['severity'] == 'critical' and f['status'] != 'unknown']
     replacements['{{URGENT_FINDINGS}}'] = '**Urgent findings:** ' + text('; '.join(f['id'] + ': ' + f['summary'] for f in urgent)) if urgent else ''
     tokens = set(re.findall(r'\{\{[A-Z0-9_]+\}\}', template))
-    required = {'{{SECTION_' + str(i) + '}}' for i in range(1, 9)} | {'{{COMPANY}}', '{{SCORE_OR_NOT_SCORED}}', '{{LEVEL_AND_REASON}}', '{{CHOSEN_ROUTE_SELECTED_INVESTIGATIONS_AND_MAIN_LIMIT}}', '{{URGENT_FINDINGS}}'}
+    required = {'{{SECTION_' + str(i) + '}}' for i in range(1, 9)} | {'{{REPORT_PURPOSE}}', '{{COMPANY}}', '{{SCORE_OR_NOT_SCORED}}', '{{LEVEL_AND_REASON}}', '{{CHOSEN_ROUTE_SELECTED_INVESTIGATIONS_AND_MAIN_LIMIT}}', '{{URGENT_FINDINGS}}'}
     if not required <= tokens or not tokens <= set(replacements):
         raise ValueError('Report template has missing required blocks or unknown fields')
     # One pass preserves literal template-like text quoted as website evidence.

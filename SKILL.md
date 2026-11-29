@@ -39,9 +39,9 @@ Scripts run locally. Use the Python interpreter with `requirements.txt` installe
 
 ## 5. Render and verify
 
-1. Fill narrative fields with the business context, main reason, deferred work, and follow-up questions. Use an update patch, then recalculate because updates invalidate derived results.
+1. Fill narrative fields with the business context, main reason, deferred work, and follow-up questions. Name the affected page or process and link each opportunity to its investigation questions. Use an update patch, then recalculate because updates invalidate derived results.
 2. Run `render_report.py <run>` to fill `assets/report-template.md` from the saved data. Use `--draft` only for explicitly incomplete work. Do not hand-edit calculated tables or maintain a separate report version.
-3. Run `validate_audit.py <run> --stage final`. Resolve validation errors before claiming completion. If a supported estimate cannot be obtained, retain unknown instead of inventing a number.
+3. Read the generated report as a new reader before final validation. For every opportunity, identify who is affected, where the issue occurs, what was found, how the change could help, and what remains uncertain without following IDs. Fix the saved text and regenerate if any answer is unclear. Run `validate_audit.py <run> --stage final`. Resolve validation errors before claiming completion. If a supported estimate cannot be obtained, retain unknown instead of inventing a number.
 4. Give the headline result, confidence, separate website health, scope limits, and links to `report.md`, `audit.json`, and `evidence/`. Explain that the Opportunity Score covers selected improvements, not the whole company's health. Outreach guidance remains excluded.
 
 ## Local checks
