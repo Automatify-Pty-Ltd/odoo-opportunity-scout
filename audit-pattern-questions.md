@@ -21,7 +21,17 @@ The table is a menu of possible investigations, not a checklist to complete row 
 - Stop investigating a question when there is enough evidence for a bounded conclusion, further checks are unlikely to help, or progress requires unavailable access or company input. Record what remains unknown.
 - Report the perspectives and questions explored, the important areas deferred, and the limits of the assessment. Do not treat unexamined areas as healthy or faulty, or describe the audit as comprehensive.
 
-**Still open:** the default question count, time limit, and research budget. The requirement to keep each audit selective and bounded is locked; the numerical limits are not.
+### Locked decision: ask for the outcome and depth before research
+
+Before the main workflow, ask what outcome the user wants and how deeply to investigate. Reuse answers already supplied. Offer these depth choices, explaining that the counts refer to questions selected from this table, not questions asked of the user:
+
+- **Quick scan:** investigate 1–2 selected questions.
+- **Focused audit (default):** investigate 3–5 selected questions.
+- **Broader audit:** investigate 6–8 selected questions, with greater time and research cost.
+
+If no depth answer is received, apply Focused audit. This fallback applies to audit depth; it does not supply missing required inputs or answer other open questions. Always announce the chosen route before proceeding: the desired outcome, selected depth, and whether the depth was chosen by the user or applied by default. For example: “I’ll investigate website problems and possible operational improvements using a Focused audit of 3–5 questions. I’m applying the default depth because none was specified.”
+
+**Still open:** time limits, research budgets, and the exact outcome choices offered at intake. The depth choices, Focused default, and route announcement are locked.
 
 ## Question table
 

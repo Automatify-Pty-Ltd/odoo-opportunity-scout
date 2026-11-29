@@ -2,7 +2,7 @@
 
 ## Current State
 
-**Last Updated:** 2026-11-29, Australia/Sydney, preparing the public GitHub repository
+**Last Updated:** 2026-11-29, Australia/Sydney, defining audit intake and depth
 **Session ID:** Not recorded
 **Active Feature:** Odoo Opportunity Scout, initial discovery
 
@@ -274,3 +274,13 @@ Maksim confirmed that the question table is a collection of reusable investigati
 Recorded this rule prominently before the question table and in the README workflow. Follow-up research must be useful enough to justify its cost; lower-priority questions may be replaced or deferred. Reports must identify what was explored, important areas deferred, and unknowns. An unexamined area must not be scored as healthy or faulty.
 
 The selective approach is locked. Default question counts, time limits, and research budgets remain undecided. All 32 question rows are retained.
+
+### Locked decision: user selects depth during intake, 2026-11-29
+
+Before the main workflow, the skill asks for the desired outcome and audit depth, following the intake approach in Digital Home Auditor. Reuse information already supplied. Offer Quick scan (1–2 selected investigation questions), Focused audit (3–5), and Broader audit (6–8, with greater time and cost).
+
+Focused audit is the default when no depth answer is received. Always announce the chosen route before proceeding, including the desired outcome, selected depth, and whether the depth came from the user or the default. This fallback concerns depth only; other unanswered questions remain open. This supersedes the earlier note that the default question count was undecided. Time limits, research budgets, and exact outcome choices remain open.
+
+Maksim also requested reliable questions during this discovery session: ask directly in chat and wait for answers to decisions that depend on them. Do not silently skip unanswered questions. An interactive question previously disappeared from the interface without an answer being received.
+
+Reviewed `/Users/maksim/repos/skills-best-practices/README.md` and `skill/SKILL.md` alongside the original auditor's intake and research limits. Apply their guidance on concrete procedures, loading supporting guidance only when relevant, and validating behavior when the skill is implemented. Existing user-requested project documents remain in place.
