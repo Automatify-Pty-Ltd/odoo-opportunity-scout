@@ -260,3 +260,5 @@ Maksim requested a public repository under the Automatify GitHub organisation an
 Moved `evidence/` to `.local/evidence/`. The existing `.gitignore` already excludes `.local/`. Updated the README and current evidence references. Public project documents remain at the repository root. Local screenshots are excluded from publication.
 
 GitHub organisation confirmed: `Automatify-Pty-Ltd`. Intended public repository: `Automatify-Pty-Ltd/odoo-opportunity-scout`.
+
+Publication completed on 29 November 2026: https://github.com/Automatify-Pty-Ltd/odoo-opportunity-scout . The repository is public and the initial documents were pushed to `main`. The tracked files are `.gitignore`, `README.md`, `audit-pattern-questions.md`, and `progress.md`. Exploration screenshots remain in the ignored `.local/evidence/` folder and were not included in the commit history.
