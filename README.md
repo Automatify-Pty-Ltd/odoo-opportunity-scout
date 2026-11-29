@@ -24,9 +24,9 @@ The proposed workflow is:
 1. **Establish context and announce the route.** Before the main workflow, ask for the desired outcome and audit depth, unless already supplied. Offer Quick scan (1–2 selected investigation questions), Focused audit (3–5; default if depth is unanswered), or Broader audit (6–8; greater time and cost). Announce the outcome, depth, and whether the user chose it or the default was applied before proceeding. Identify the company, website, and known systems. Odoo use remains unknown until supported by evidence. `[placeholder]` Remaining required inputs and exact outcome choices.
 2. **Gather evidence.** Follow relevant website journeys and examine public sources such as company documents, reviews, job advertisements, and software case studies. Record source dates, screenshots, reproduction conditions, and gaps in access. `[placeholder]` Research tools, page limits, time budget, and what to do when a page cannot be read.
 3. **Investigate patterns.** Use the [audit question table](audit-pattern-questions.md) as a menu, not a checklist. Select a small set of relevant questions based on the business context, evidence, and time and research budget. Adapt that selection as findings develop; do not investigate every row. State which perspectives were explored and which important areas were deferred. `[placeholder]` Time limits and research budgets for each depth. Use the combined evidence to form hypotheses, meaning possible explanations to verify, and identify follow-up questions. Research known limitations of detected technologies and check whether company-specific evidence supports them.
-4. **Score separately.** Assess website health separately from operational improvement opportunities. Distinguish confirmed issues, reported problems, hypotheses, and unknowns. `[placeholder]` Score ranges, criteria, weights, display of evidence strength, and handling of incomplete evidence.
+4. **Lead with one Opportunity Score.** Summarize the strength of worthwhile improvements, supported by scores for distinct opportunities and confidence shown separately. Keep website health secondary and separate, with higher scores meaning fewer demonstrated website issues. Perspectives do not each require a score. See the [draft audit checklist](references/audit-checklist.md). `[placeholder]` Opportunity criteria, aggregation formula, confidence rules, bands, and approval of the proposed website-health calculation.
 5. **Rank improvements.** Connect each recommendation to its supporting findings. Compare relevant Odoo solutions with improvements to existing tools. Consider expected benefit, effort, cost, time, people required, and dependencies. `[placeholder]` Ranking formula, recommendation count, and estimation rules.
-6. **Deliver the audit.** Present evidence, findings, open questions, separate scores, and tailored recommendations in plain language. `[placeholder]` Report audience, format, storage location, and whether and how audit files are saved.
+6. **Deliver the audit.** Use the [draft report template](assets/report-template.md) and [writing rules](references/report-writing-rules.md). Lead with the overall Opportunity Score, confidence, main reason, and next action, then reveal supporting findings, website health, scope, and ranked recommendations. `[placeholder]` Final format, storage location, and whether and how audit files are saved.
 
 ## Example
 
@@ -49,6 +49,11 @@ odoo-opportunity-scout/
 ├── README.md                    # purpose, planned workflow, and project status
 ├── audit-pattern-questions.md   # reusable audit and follow-up questions
 ├── progress.md                  # decisions, open questions, and research notes
+├── references/
+│   ├── audit-checklist.md        # audit procedure and scoring proposals
+│   └── report-writing-rules.md   # evidence, clarity, and report constraints
+├── assets/
+│   └── report-template.md        # headline result, then supporting detail
 ├── .gitignore                   # local files, secrets, dependencies, and caches
 └── .local/                      # local files excluded from Git
 ```
@@ -62,10 +67,11 @@ The intended audit contains:
 - Company context, known systems, and sources inspected.
 - Perspectives explored and specific website findings, with supporting evidence.
 - Possible operational gaps, alternative explanations, and questions that could confirm or reject them.
-- Separate website health and operational opportunity scores, with the strength of supporting evidence and unknowns.
+- One overall Opportunity Score, supporting scores for distinct improvements, and confidence with its main reason. Higher opportunity scores mean stronger evidence of worthwhile improvements.
+- Separate, secondary website health, with higher scores meaning fewer demonstrated website issues, plus coverage and unknowns.
 - Ranked improvements, relevant Odoo options, implementation requirements, and estimated effort.
 
-`[placeholder]` Final report template, filenames, formats for saving findings and sources, how long evidence is kept, and reports for the person conducting the audit or the company being audited.
+A [draft report template](assets/report-template.md) is available for review. `[placeholder]` Final filenames, formats for saving findings and sources, how long evidence is kept, and audience-specific adaptations.
 
 ## Setup
 
@@ -86,8 +92,11 @@ Outreach guidance and message drafting are out of scope. Implementing fixes or c
 ## Docs
 
 - [Audit patterns and follow-up questions](audit-pattern-questions.md): 32 reusable investigation recipes, evidence sources, hypotheses, and solution questions.
+- [Draft audit checklist](references/audit-checklist.md): selective checks, evidence rules, opportunity score structure, and proposed website scoring.
+- [Draft report template](assets/report-template.md): one headline score, supporting opportunities, website health, evidence, scope, and ranked actions.
+- [Report writing rules](references/report-writing-rules.md): progressive detail, plain language, evidence, and score constraints.
 - [Progress log](progress.md): confirmed decisions, open questions, and exploratory research.
 - Local exploration screenshots are stored in `.local/evidence/` and excluded from Git.
-- `[placeholder]` Usage guide, scoring rubric, recommendation rubric, and report-writing rules.
+- `[placeholder]` Usage guide, final scoring rubric, and recommendation rubric.
 
 License: `[placeholder]`.

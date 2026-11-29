@@ -2,7 +2,7 @@
 
 ## Current State
 
-**Last Updated:** 2026-11-29, Australia/Sydney, defining audit intake and depth
+**Last Updated:** 2026-11-29, Australia/Sydney, adapting report structure and score presentation
 **Session ID:** Not recorded
 **Active Feature:** Odoo Opportunity Scout, initial discovery
 
@@ -40,7 +40,7 @@
 
 - [ ] Website faults may justify further research, but do not establish internal operational problems or poor provider performance.
 - [ ] Public sources may not reveal current Odoo usage, hosting, version, provider, or internal workflows. Keep these unknown unless supported.
-- [ ] A numerical score could hide weak evidence. The meaning of the score and its relationship to confidence remain undecided.
+- [ ] A numerical score could hide weak evidence. Opportunity score meaning and separate confidence are agreed; formulas, aggregation, and confidence rules remain undecided.
 - [ ] Technical audit depth, research time, and available tools remain undecided.
 
 ## Decisions Made
@@ -56,7 +56,7 @@
   - Other businesses: Investigate possible operational improvements and whether Odoo could help.
 - **Scope boundary:** Outreach guidance and message drafting are out of scope. The skill produces an audit and recommendations, following an approach similar to Digital Home Auditor.
 - **Separate scores:** Score website health separately from operational opportunities, as confirmed by Maksim. Include website findings even when they have no clear Odoo connection.
-  - Scoring formulas, weights, confidence reporting, and treatment of unknowns remain undecided.
+  - Latest confirmed structure: one headline Opportunity Score with supporting scores for distinct improvements; higher means stronger evidence of worthwhile improvements. Confidence is separate. Website health remains secondary and separate, with higher meaning fewer demonstrated issues. Formulas, weights, confidence rules, and bands remain undecided.
 - **Pattern library:** Enumerate common patterns and ideas that guide checks of websites, systems, and public company information.
   - For each pattern, identify relevant Odoo solutions, rank them, and explain which evidenced issues or possible gaps each could address.
   - Separate observed issues from hypotheses about operations. Record what would confirm or contradict each hypothesis.
@@ -284,3 +284,33 @@ Focused audit is the default when no depth answer is received. Always announce t
 Maksim also requested reliable questions during this discovery session: ask directly in chat and wait for answers to decisions that depend on them. Do not silently skip unanswered questions. An interactive question previously disappeared from the interface without an answer being received.
 
 Reviewed `/Users/maksim/repos/skills-best-practices/README.md` and `skill/SKILL.md` alongside the original auditor's intake and research limits. Apply their guidance on concrete procedures, loading supporting guidance only when relevant, and validating behavior when the skill is implemented. Existing user-requested project documents remain in place.
+
+### Earlier draft audit checklist and score direction, 2026-11-29 (superseded for opportunity scoring)
+
+Maksim rejected a score where higher values mean greater opportunity or Odoo suitability. Confirmed direction: higher scores mean fewer issues found, following Digital Home Auditor's audit checklist. Requested adapting the scoring for this skill and saving a draft checklist.
+
+Created `references/audit-checklist.md`, using the original checklist's evidence requirements, fixed point rules, score bands, and numbered gaps. Proposed separate Website health and Operational health scores out of 10. The operational score name is proposed to avoid implying that higher values mean a stronger sales opportunity.
+
+The draft defines five areas per score, worth 0, 1, or 2 points each. Select only relevant questions and assess only supported areas. Convert assessed points to a score out of 10, display coverage and sampled scope, and leave unknown areas unscored. If no area can be assessed, report Not scored. Hypotheses do not deduct points. Recommendations link to numbered gaps or explicitly conditional hypotheses.
+
+Included full, partial, and insufficient-evidence examples. Updated the README and question table to link the draft and reflect the confirmed score direction. The formula, area definitions, bands, and final names are proposed, not locked. No audit execution or SKILL.md was implemented.
+
+### Latest scoring choice for review example, 2026-11-29
+
+Maksim selected: a higher operational opportunity score means stronger evidence of worthwhile improvements, considering likely benefit, supporting evidence, and relevant Odoo capabilities. Confidence is shown separately. He requested a concise example to review before further detail.
+
+The working tree already contains an uncommitted draft checklist and related documentation using the opposite direction (higher means fewer issues). Those existing edits have been preserved. The example follows this latest explicit choice; reconciliation of the draft checklist remains pending review of the example. No scoring formula or illustrative numeric value is approved by this choice.
+
+### Locked decision: headline Opportunity Score and adapted report, 2026-11-29
+
+Maksim approved one overall Opportunity Score for fastest feedback, supported by scores for distinct improvement opportunities rather than every perspective. Higher means stronger evidence of worthwhile improvements, considering likely benefit, evidence, and relevant solutions. Confidence remains separate. Website health is separate and secondary. Several symptoms of one cause must not inflate opportunity value, and more findings must not automatically raise the headline score. Opportunity criteria, aggregation, bands, and confidence rules remain open.
+
+This supersedes the earlier draft's operational-health score and its direction. Preserved the draft's reusable checks and proposed website calculation, but removed instructions to apply health points to operational opportunities. Historical notes above retain the design history. Website points remain a proposal, not an approved formula.
+
+Maksim requested adapting `/Users/maksim/repos/digital-home-auditor/assets/report-template.md`, including structure, guidance, progressive disclosure, and constraints. Read that file and its report-writing rules. Created `assets/report-template.md` and `references/report-writing-rules.md`. The template leads with one headline score, confidence, scope, main reason, and next action. Supporting opportunity details, website health, source and access coverage, findings, ranked options, unanswered questions, and sources follow.
+
+Authoring comments explain how to fill the report without forcing every research question. Reports must stand alone, link findings to evidence, show unknowns and failed reads, compare suitable current-tool and Odoo options, and state estimate assumptions. They must not invent calculations, internal access, capture files, tool capabilities, or savings. Numerical design examples remain illustrative. Actual opportunity scores remain Not scored until a method is agreed.
+
+Updated README and question-table guidance to match. The skill is still WIP, with no executable SKILL.md. Storage, capture behavior, numerical research budgets, scoring formulas, and final packaging remain open.
+
+Verification: read the saved template, writing rules, and reconciled checklist; all relative document links resolve. All 32 pattern rows are retained. Checked that current guidance does not instruct the agent to calculate operational-health points or combine website health with opportunity value. No actual audit, score computation, or executable skill is claimed by these draft documents.
