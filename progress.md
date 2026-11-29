@@ -420,3 +420,13 @@ Maksim clarified that recurring fees should be excluded from the default analysi
 Maksim approved a short target check before research, without another numerical suitability score. A clear business and supported goal proceed to intake. If a platform, directory, company profile, or mismatched URL leaves the intended target unclear, explain and ask for clarification, then wait. A confirmed platform business remains a valid target. For out-of-scope work, explain the boundary and request a supported goal. A generic linkedin.com URL should prompt clarification of LinkedIn itself versus another business found there.
 
 Added this to the checklist's intake and README. Existing-context answers should be reused. Trimmed repetitive checklist wording to keep the document close to the reference length.
+
+### Locked decision: configurable defaults and AUD currency, 2026-11-29
+
+Maksim approved the proposed 1–5 implementation bands and requested a JSON config to make the skill customizable. AUD is the default currency because Automatify is Australian; the skill remains public and currency can be changed. Created `config.json` with currency, default depth, depth question ranges and source ceilings, headline contributor count, and three implementation-rating arrays.
+
+Approved ceilings by rating: total hands-on hours 2, 8, 24, 80, then unbounded; one-off setup costs 0, 500, 2500, 10000, then unbounded; elapsed calendar days 1, 7, 30, 90, then unbounded. The cost ceilings now mean AUD, not converted USD values. Choose the first ceiling covering an estimate. JSON null is used only for each final unbounded threshold; unavailable estimates remain unknown and unscored.
+
+Updated the audit checklist, recommendation rubric, question-library intake, and README to read configuration rather than treating printed defaults as fixed runtime values. Explicit audit-user requests override tunable settings for that run without rewriting the file; record effective settings with the audit. Required evidence, target confirmation, and web-tool failure pauses are not configurable switches. The future SKILL.md must load this config before intake. A main skill entrypoint and runtime config loader do not exist yet; this change adds data and guidance, not a runnable audit.
+
+Verification: parsed the saved JSON and checked configured defaults, depth ranges, positive headline count, ordered five-level thresholds, and boundary cases for all three implementation ratings. Relative document links resolve and all 32 question rows remain. This validates the configuration data and its documented rating interpretation, not a runtime loader or completed skill.

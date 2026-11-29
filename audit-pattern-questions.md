@@ -23,15 +23,15 @@ The table is a menu of possible investigations, not a checklist to complete row 
 
 ### Locked decision: ask for the outcome and depth before research
 
-Before the main workflow, ask what outcome the user wants and how deeply to investigate. Reuse answers already supplied. Offer these depth choices, explaining that the counts refer to questions selected from this table, not questions asked of the user:
+Before the main workflow, ask what outcome the user wants and how deeply to investigate. Reuse answers already supplied. Read [config.json](config.json) for current depth choices and limits. These shipped defaults count investigations, not questions asked of the user:
 
 - **Quick scan:** investigate 1–2 selected questions.
 - **Focused audit (default):** investigate 3–5 selected questions.
 - **Broader audit:** investigate 6–8 selected questions, with greater time and research cost.
 
-If no depth answer is received, apply Focused audit. This fallback applies to audit depth; it does not supply missing required inputs or answer other open questions. Always announce the chosen route before proceeding: the desired outcome, selected depth, and whether the depth was chosen by the user or applied by default. For example: “I’ll investigate website problems and possible operational improvements using a Focused audit of 3–5 questions. I’m applying the default depth because none was specified.”
+If depth is unanswered, apply the configured default (shipped as Focused audit). This fallback applies to audit depth; it does not supply missing required inputs or answer other open questions. Always announce the chosen route before proceeding: the desired outcome, selected depth, and whether the depth was chosen by the user or applied by default. For example: “I’ll investigate website problems and possible operational improvements using a Focused audit of 3–5 questions. I’m applying the default depth because none was specified.”
 
-Source ceilings per company are 5 for Quick scan, 10 for Focused, and 20 for Broader, including company pages, reviews, documents, and vendor documentation. Stop earlier when evidence is sufficient and report unfinished questions at the limit. See the [checklist](references/audit-checklist.md). Time and cost limits and exact outcome choices remain open.
+Apply configured source ceilings, counting company pages, reviews, documents, and vendor documentation. Stop earlier when evidence is sufficient and report unfinished questions at the limit. See the [checklist](references/audit-checklist.md). Time and cost limits and exact outcome choices remain open.
 
 ## Question table
 

@@ -1,0 +1,16 @@
+{
+  "config_version": 1,
+  "currency": "AUD",
+  "default_audit_depth": "focused",
+  "audit_depths": {
+    "quick": { "questions_min": 1, "questions_max": 2, "max_sources": 5 },
+    "focused": { "questions_min": 3, "questions_max": 5, "max_sources": 10 },
+    "broader": { "questions_min": 6, "questions_max": 8, "max_sources": 20 }
+  },
+  "headline_opportunity_count": 3,
+  "implementation_ratings": {
+    "effort_hours_max": [2, 8, 24, 80, null],
+    "setup_cost_max": [0, 500, 2500, 10000, null],
+    "elapsed_days_max": [1, 7, 30, 90, null]
+  }
+}

@@ -19,13 +19,13 @@ The audit is intended to support business improvement decisions, consulting, out
 
 ## How it works
 
-The proposed workflow is:
+Read [config.json](config.json) before the workflow. Values below describe shipped defaults; the current config and explicit user overrides control each audit.
 
 1. **Confirm the target and announce the route.** Clarify ambiguous platform, directory, profile, or mismatched URLs and wait for confirmation. Explain out-of-scope requests and ask for a supported goal. Before the main workflow, ask for the desired outcome and audit depth, unless already supplied. Offer Quick scan (1–2 selected investigation questions), Focused audit (3–5; default if depth is unanswered), or Broader audit (6–8; greater time and cost). Announce the outcome, depth, and whether the user chose it or the default was applied before proceeding. Identify the company, website, and known systems. Odoo use remains unknown until supported by evidence. `[placeholder]` Remaining required inputs and exact outcome choices.
 2. **Gather evidence.** Follow relevant website journeys and examine public sources such as company documents, reviews, job advertisements, and software case studies. Record source dates, screenshots, reproduction conditions, and gaps in access. Apply the depth-specific source ceilings in the [checklist](references/audit-checklist.md). Use the agent’s available search and browser tools. If either is unavailable, fails technically, or is blocked, explain the issue and pause until user feedback before continuing or trying another method. `[placeholder]` Time and cost limits.
 3. **Investigate patterns.** Use the [audit question table](audit-pattern-questions.md) as a menu, not a checklist. Select a small set of relevant questions based on the business context, evidence, and time and research budget. Adapt that selection as findings develop; do not investigate every row. State which perspectives were explored and which important areas were deferred. `[placeholder]` Time and cost limits for each depth. Use the combined evidence to form hypotheses, meaning possible explanations to verify, and identify follow-up questions. Research known limitations of detected technologies and check whether company-specific evidence supports them.
 4. **Lead with one Opportunity Score.** Score potential business benefit, then average the three strongest distinct, supported opportunities, using fewer when fewer are scored. Show the contributing count and confidence separately. Keep website health secondary and separate, with higher scores meaning fewer demonstrated website issues. Perspectives do not each require a score. See the [draft audit checklist](references/audit-checklist.md). The checklist defines benefit bands with examples.
-5. **Rank improvements.** Connect each recommendation to its supporting findings. Compare relevant Odoo solutions with improvements to existing tools. Consider expected benefit, effort, cost, time, people required, and dependencies. Use the [recommendation rubric](references/recommendation-rubric.md) to balance benefit against effort, setup cost, and time. Exclude recurring fees entirely unless requested. `[placeholder]` Concrete implementation bands and estimation rules.
+5. **Rank improvements.** Connect each recommendation to its supporting findings. Compare relevant Odoo solutions with improvements to existing tools. Consider expected benefit, effort, cost, time, people required, and dependencies. Use the [recommendation rubric](references/recommendation-rubric.md) to balance benefit against effort, setup cost, and time. Exclude recurring fees entirely unless requested. Implementation bands and currency come from the config.
 6. **Deliver the audit.** Use the [draft report template](assets/report-template.md) and [writing rules](references/report-writing-rules.md). Lead with the overall Opportunity Score, confidence, main reason, and next action, then reveal supporting findings, website health, scope, and ranked recommendations. Automatically save each audit’s report and evidence folder in a new run directory under the user’s working folder. Announce the location and preserve earlier runs. Save `report.md`, `audit.json`, and `evidence/`. `[placeholder]` Exact run-folder naming and JSON schema.
 
 ## Example
@@ -47,6 +47,7 @@ Current project files:
 ```text
 odoo-opportunity-scout/
 ├── README.md                    # purpose, planned workflow, and project status
+├── config.json                  # editable defaults, currency, and rating thresholds
 ├── audit-pattern-questions.md   # reusable audit and follow-up questions
 ├── progress.md                  # decisions, open questions, and research notes
 ├── references/
@@ -74,6 +75,12 @@ The intended audit contains:
 
 Every audit saves a readable Markdown report (`report.md`), structured findings and scores (`audit.json`), and supporting files (`evidence/`). JSON is a data format other tools can read. Use shared IDs and matching results across both outputs. A [draft report template](assets/report-template.md) is available. `[placeholder]` JSON schema, evidence retention, and audience-specific adaptations.
 
+## Configuration
+
+Edit [config.json](config.json) to customize currency, audit depths and source ceilings, the number of opportunities averaged, and implementation ratings. Currency defaults to **AUD**. Each rating array contains five increasing upper limits; the final `null` means no ceiling. Setup-cost thresholds are in the configured currency, not automatic conversions from USD.
+
+User requests override defaults for that audit without rewriting the config. Save the effective settings with the results. Required evidence, target confirmation, and pauses for web-tool failures remain fixed rules. `[placeholder]` Runtime config loading and validation; the skill is not yet implemented.
+
 ## Setup
 
 Uses the agent’s existing search and browser tools, with no required browser vendor or dedicated page-reading stack. Missing tools, technical failures, and blocks require disclosure and a pause for user feedback. `[placeholder]` Installation instructions and any supporting local scripts or dependencies.
@@ -99,6 +106,6 @@ Outreach guidance and message drafting are out of scope. Implementing fixes or c
 - [Report writing rules](references/report-writing-rules.md): progressive detail, plain language, evidence, and score constraints.
 - [Progress log](progress.md): confirmed decisions, open questions, and exploratory research.
 - Local exploration screenshots are stored in `.local/evidence/` and excluded from Git.
-- `[placeholder]` Usage guide and final implementation rating bands.
+- `[placeholder]` Usage guide and runtime implementation.
 
 License: `[placeholder]`.

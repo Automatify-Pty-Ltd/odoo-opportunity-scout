@@ -1,10 +1,10 @@
 # Audit checklist and scoring
 
-WIP, 29 November 2026. Research time and cost limits remain open.
+WIP, 29 November 2026. Research time and cost limits remain open. Read [config.json](../config.json) at startup for currency, depth limits, rating thresholds, and headline count. Apply explicit user overrides for this run and record effective settings in `audit.json`. If config is missing or invalid, explain and pause.
 
 ## A. Establish the outcome and announce the route
 
-Confirm company, website, and desired outcome, reusing supplied context. If a platform, directory, profile, or mismatched URL leaves the target unclear, ask and wait. A confirmed platform business can be audited. For out-of-scope work, explain the boundary and request a supported goal. Then ask for audit depth:
+Confirm company, website, and desired outcome, reusing supplied context. If a platform, directory, profile, or mismatched URL leaves the target unclear, ask and wait. A confirmed platform business can be audited. For out-of-scope work, explain the boundary and request a supported goal. Then ask for depth using configured limits. Shipped defaults:
 
 - Quick scan: 1–2 questions; up to 5 pages or sources.
 - Focused audit (default): 3–5 questions; up to 10 pages or sources.
@@ -63,7 +63,7 @@ Score each distinct opportunity on supported potential business benefit. Effort,
 - **Medium:** the problem is supported; benefit partly depends on unverified assumptions.
 - **Low:** indirect clues leave key assumptions unverified. Keep these ideas as unscored hypotheses.
 
-Average up to three highest-scoring distinct, supported opportunities. Show contributing scores and count. Do not pad the set. If none qualify, report `Not scored`, not zero. Headline confidence is the lowest confidence among those contributors; unscored hypotheses do not affect it.
+Average the highest-scoring distinct, supported opportunities up to the configured headline count (default three). Show contributing scores and count. Do not pad the set. If none qualify, report `Not scored`, not zero. Headline confidence is the lowest confidence among those contributors; unscored hypotheses do not affect it.
 
 | Score | Potential benefit | Illustrative examples |
 | --- | --- | --- |
@@ -89,6 +89,6 @@ Score = `10 × earned points / (2 × assessed areas)`. Show assessed versus appl
 
 ## G. Recommend and report
 
-Rank actions using [the recommendation rubric](recommendation-rubric.md). Show people, prerequisites, estimates, and assumptions. Implementation bands remain open.
+Rank actions using [the recommendation rubric](recommendation-rubric.md). Show people, prerequisites, estimates, and assumptions. Use configured implementation bands.
 
 Apply [the writing rules](report-writing-rules.md) and [report template](../assets/report-template.md). Save `report.md`, `audit.json`, and `evidence/` under the user’s working directory, outside the skill. Preserve earlier runs; announce the new folder and link results. Keep report and JSON consistent. Outreach guidance is excluded. Schema and folder naming remain open.
