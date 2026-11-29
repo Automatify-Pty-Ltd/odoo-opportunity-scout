@@ -364,3 +364,7 @@ Research inspiration came from official Odoo capability descriptions, not eviden
 Maksim approved three confidence levels, each with a short reason. High means current evidence supports both the problem and likely scale of benefit. Medium means the problem is supported but benefit partly depends on unverified assumptions. Low means indirect clues leave key assumptions unverified; retain these ideas as unscored hypotheses. Confidence is separate from benefit and implementation priority. How contributing confidence levels determine headline confidence remains open.
 
 Added the definitions to the checklist and updated the README's remaining placeholder. Removed repetitive wording to preserve the document's size budget.
+
+### Locked decision: headline confidence, 2026-11-29
+
+Maksim approved using the lowest confidence among the scored opportunities contributing to the headline average. High, High, and Medium therefore produce Medium headline confidence. Unscored hypotheses do not affect it. Recorded the rule in the checklist and removed the obsolete README placeholder. Research budgets and website-health scoring remain open.

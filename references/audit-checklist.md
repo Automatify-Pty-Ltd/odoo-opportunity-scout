@@ -1,6 +1,6 @@
 # Audit checklist and scoring
 
-WIP, 29 November 2026. Opportunity scoring and confidence levels are agreed. Headline confidence, research budgets, and website scoring remain open or proposed.
+WIP, 29 November 2026. Opportunity scoring and confidence are agreed. Research budgets and website scoring remain open or proposed.
 
 ## A. Establish the outcome and announce the route
 
@@ -61,7 +61,7 @@ Score each distinct opportunity on supported potential business benefit. Effort,
 - **Medium:** the problem is supported; benefit partly depends on unverified assumptions.
 - **Low:** indirect clues leave key assumptions unverified. Keep these ideas as unscored hypotheses.
 
-Average the three highest-scoring distinct, supported opportunities, or fewer if fewer are scored. Show scores and count: 8, 7, and 6 give `7/10, based on 3 opportunities`. Do not pad the set. If none qualify, report `Not scored` rather than zero.
+Average up to three highest-scoring distinct, supported opportunities. Show contributing scores and count. Do not pad the set. If none qualify, report `Not scored`, not zero. Headline confidence is the lowest confidence among those contributors; unscored hypotheses do not affect it.
 
 | Score | Potential benefit | Illustrative examples |
 | --- | --- | --- |
