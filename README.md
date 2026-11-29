@@ -24,7 +24,7 @@ The proposed workflow is:
 1. **Establish context and announce the route.** Before the main workflow, ask for the desired outcome and audit depth, unless already supplied. Offer Quick scan (1–2 selected investigation questions), Focused audit (3–5; default if depth is unanswered), or Broader audit (6–8; greater time and cost). Announce the outcome, depth, and whether the user chose it or the default was applied before proceeding. Identify the company, website, and known systems. Odoo use remains unknown until supported by evidence. `[placeholder]` Remaining required inputs and exact outcome choices.
 2. **Gather evidence.** Follow relevant website journeys and examine public sources such as company documents, reviews, job advertisements, and software case studies. Record source dates, screenshots, reproduction conditions, and gaps in access. Apply the depth-specific source ceilings in the [checklist](references/audit-checklist.md). `[placeholder]` Research tools, time and cost limits, and unread-page recovery.
 3. **Investigate patterns.** Use the [audit question table](audit-pattern-questions.md) as a menu, not a checklist. Select a small set of relevant questions based on the business context, evidence, and time and research budget. Adapt that selection as findings develop; do not investigate every row. State which perspectives were explored and which important areas were deferred. `[placeholder]` Time and cost limits for each depth. Use the combined evidence to form hypotheses, meaning possible explanations to verify, and identify follow-up questions. Research known limitations of detected technologies and check whether company-specific evidence supports them.
-4. **Lead with one Opportunity Score.** Score potential business benefit, then average the three strongest distinct, supported opportunities, using fewer when fewer are scored. Show the contributing count and confidence separately. Keep website health secondary and separate, with higher scores meaning fewer demonstrated website issues. Perspectives do not each require a score. See the [draft audit checklist](references/audit-checklist.md). The checklist defines benefit bands with examples. `[placeholder]` Approval of the proposed website-health calculation.
+4. **Lead with one Opportunity Score.** Score potential business benefit, then average the three strongest distinct, supported opportunities, using fewer when fewer are scored. Show the contributing count and confidence separately. Keep website health secondary and separate, with higher scores meaning fewer demonstrated website issues. Perspectives do not each require a score. See the [draft audit checklist](references/audit-checklist.md). The checklist defines benefit bands with examples.
 5. **Rank improvements.** Connect each recommendation to its supporting findings. Compare relevant Odoo solutions with improvements to existing tools. Consider expected benefit, effort, cost, time, people required, and dependencies. `[placeholder]` Ranking formula, recommendation count, and estimation rules.
 6. **Deliver the audit.** Use the [draft report template](assets/report-template.md) and [writing rules](references/report-writing-rules.md). Lead with the overall Opportunity Score, confidence, main reason, and next action, then reveal supporting findings, website health, scope, and ranked recommendations. `[placeholder]` Final format, storage location, and whether and how audit files are saved.
 
@@ -50,7 +50,7 @@ odoo-opportunity-scout/
 ├── audit-pattern-questions.md   # reusable audit and follow-up questions
 ├── progress.md                  # decisions, open questions, and research notes
 ├── references/
-│   ├── audit-checklist.md        # audit procedure and scoring proposals
+│   ├── audit-checklist.md        # audit procedure and agreed scoring
 │   └── report-writing-rules.md   # evidence, clarity, and report constraints
 ├── assets/
 │   └── report-template.md        # headline result, then supporting detail
@@ -92,7 +92,7 @@ Outreach guidance and message drafting are out of scope. Implementing fixes or c
 ## Docs
 
 - [Audit patterns and follow-up questions](audit-pattern-questions.md): 32 reusable investigation recipes, evidence sources, hypotheses, and solution questions.
-- [Draft audit checklist](references/audit-checklist.md): selective checks, evidence rules, opportunity score structure, and proposed website scoring.
+- [Draft audit checklist](references/audit-checklist.md): selective checks, evidence rules, opportunity score structure, and website-health calculation.
 - [Draft report template](assets/report-template.md): one headline score, supporting opportunities, website health, evidence, scope, and ranked actions.
 - [Report writing rules](references/report-writing-rules.md): progressive detail, plain language, evidence, and score constraints.
 - [Progress log](progress.md): confirmed decisions, open questions, and exploratory research.

@@ -374,3 +374,9 @@ Maksim approved using the lowest confidence among the scored opportunities contr
 Maksim approved per-company research ceilings of 5 pages or sources for Quick scan, 10 for Focused audit, and 20 for Broader audit, alongside the existing 1–2, 3–5, and 6–8 selected-question counts. Company pages, reviews, documents, and vendor documentation all count. Limits are ceilings, not targets; stop earlier when evidence is sufficient and report unfinished questions when the limit is reached. Separate numerical time and cost limits remain undecided.
 
 Updated the checklist, question-library guidance, README, and report budget field. No runtime enforcement or audit execution is implemented yet.
+
+### Locked decision: website-health calculation, 2026-11-29
+
+Maksim approved the proposed website-health method: assess the five defined areas using 2 points for completed checks with no issue found, 1 for demonstrated friction where the task works, and 0 for demonstrated failure of a necessary task. Unknown areas are unscored; genuinely inapplicable areas are excluded with a reason. Convert assessed points to a score out of 10 using `10 × earned points / (2 × assessed areas)`.
+
+Always show coverage and tested scope. Partial results are provisional. With no assessable areas, report Not scored rather than zero. Keep website health separate from the Opportunity Score. Removed obsolete proposal wording from the checklist, README, and question library. Website-health bands remain undecided; no new bands were introduced.

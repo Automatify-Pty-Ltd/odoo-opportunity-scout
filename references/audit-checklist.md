@@ -1,6 +1,6 @@
 # Audit checklist and scoring
 
-WIP, 29 November 2026. Opportunity scoring, confidence, and source limits are agreed. Website scoring remains proposed; time and cost limits remain open.
+WIP, 29 November 2026. Opportunity scoring, website scoring, confidence, and source limits are agreed. Time and cost limits remain open.
 
 ## A. Establish the outcome and announce the route
 
@@ -72,7 +72,7 @@ Average up to three highest-scoring distinct, supported opportunities. Show cont
 
 Examples illustrate scale, not automatic scores. Justify the rating using frequency, people affected, and likely consequences. If benefit cannot be supported, report `Not scored`. Do not count symptoms of one cause separately or include website health in the average.
 
-### Website health: proposed method, not approved
+### Website health
 
 Higher means fewer demonstrated website issues within the assessed scope.
 
@@ -83,7 +83,7 @@ Higher means fewer demonstrated website issues within the assessed scope.
 
 Use the lowest supported result within each assessed W area. Unresolved necessary checks leave that area unknown. Assign each fault to one primary area; explain any separate effect before counting it elsewhere.
 
-Proposed score = `10 × earned points / (2 × assessed areas)`. Report assessed versus applicable areas, tested tasks, and unknowns. If none can be assessed, use `Not scored: insufficient evidence`. Mark partial results provisional. Do not compare differing scopes as equivalent or drop a failed check to improve the score. Website-health bands remain undecided.
+Score = `10 × earned points / (2 × assessed areas)`. Report assessed versus applicable areas, tested tasks, and unknowns. If none can be assessed, use `Not scored: insufficient evidence`. Mark partial results provisional. Do not compare differing scopes as equivalent or drop a failed check to improve the score. Website-health bands remain undecided.
 
 ## G. Recommend and report
 
