@@ -26,7 +26,7 @@ The proposed workflow is:
 3. **Investigate patterns.** Use the [audit question table](audit-pattern-questions.md) as a menu, not a checklist. Select a small set of relevant questions based on the business context, evidence, and time and research budget. Adapt that selection as findings develop; do not investigate every row. State which perspectives were explored and which important areas were deferred. `[placeholder]` Time and cost limits for each depth. Use the combined evidence to form hypotheses, meaning possible explanations to verify, and identify follow-up questions. Research known limitations of detected technologies and check whether company-specific evidence supports them.
 4. **Lead with one Opportunity Score.** Score potential business benefit, then average the three strongest distinct, supported opportunities, using fewer when fewer are scored. Show the contributing count and confidence separately. Keep website health secondary and separate, with higher scores meaning fewer demonstrated website issues. Perspectives do not each require a score. See the [draft audit checklist](references/audit-checklist.md). The checklist defines benefit bands with examples.
 5. **Rank improvements.** Connect each recommendation to its supporting findings. Compare relevant Odoo solutions with improvements to existing tools. Consider expected benefit, effort, cost, time, people required, and dependencies. `[placeholder]` Ranking formula, recommendation count, and estimation rules.
-6. **Deliver the audit.** Use the [draft report template](assets/report-template.md) and [writing rules](references/report-writing-rules.md). Lead with the overall Opportunity Score, confidence, main reason, and next action, then reveal supporting findings, website health, scope, and ranked recommendations. Automatically save each audit’s report and evidence folder in a new run directory under the user’s working folder. Announce the location and preserve earlier runs. `[placeholder]` Exact folder naming and final formats.
+6. **Deliver the audit.** Use the [draft report template](assets/report-template.md) and [writing rules](references/report-writing-rules.md). Lead with the overall Opportunity Score, confidence, main reason, and next action, then reveal supporting findings, website health, scope, and ranked recommendations. Automatically save each audit’s report and evidence folder in a new run directory under the user’s working folder. Announce the location and preserve earlier runs. Save `report.md`, `audit.json`, and `evidence/`. `[placeholder]` Exact run-folder naming and JSON schema.
 
 ## Example
 
@@ -71,7 +71,7 @@ The intended audit contains:
 - Separate, secondary website health, with higher scores meaning fewer demonstrated website issues, plus coverage and unknowns.
 - Ranked improvements, relevant Odoo options, implementation requirements, and estimated effort.
 
-A [draft report template](assets/report-template.md) is available for review. `[placeholder]` Final filenames, formats for saving findings and sources, how long evidence is kept, and audience-specific adaptations.
+Every audit saves a readable Markdown report (`report.md`), structured findings and scores (`audit.json`), and supporting files (`evidence/`). JSON is a data format other tools can read. Use shared IDs and matching results across both outputs. A [draft report template](assets/report-template.md) is available. `[placeholder]` JSON schema, evidence retention, and audience-specific adaptations.
 
 ## Setup
 

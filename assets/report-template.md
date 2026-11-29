@@ -102,4 +102,5 @@ Higher website health means fewer demonstrated website issues in the assessed wo
 | --- | --- | --- | --- | --- |
 | {{S_ID}} | {{SOURCE}} | {{DATE_OR_UNKNOWN}} | {{DATE}} | {{CLAIM_IDS}} |
 
-{{LINKS_TO_SUPPORTING_FILES_ACTUALLY_SAVED_IF_ANY}}
+**Structured findings and scores:** {{LINK_TO_SAVED_AUDIT_JSON}}
+{{LINKS_TO_SUPPORTING_EVIDENCE_ACTUALLY_SAVED}}
