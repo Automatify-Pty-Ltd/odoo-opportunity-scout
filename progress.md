@@ -262,3 +262,7 @@ Moved `evidence/` to `.local/evidence/`. The existing `.gitignore` already exclu
 GitHub organisation confirmed: `Automatify-Pty-Ltd`. Intended public repository: `Automatify-Pty-Ltd/odoo-opportunity-scout`.
 
 Publication completed on 29 November 2026: https://github.com/Automatify-Pty-Ltd/odoo-opportunity-scout . The repository is public and the initial documents were pushed to `main`. The tracked files are `.gitignore`, `README.md`, `audit-pattern-questions.md`, and `progress.md`. Exploration screenshots remain in the ignored `.local/evidence/` folder and were not included in the commit history.
+
+### Public skill audience clarification, 2026-11-29
+
+Maksim clarified that this is a public skill, not a skill intended only for Automatify. Updated the README's description of audit uses and report audiences accordingly. Automatify remains historical project context, not a restriction on who the skill serves. Outreach guidance and message drafting remain out of scope.

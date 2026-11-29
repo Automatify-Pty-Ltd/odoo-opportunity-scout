@@ -15,7 +15,7 @@ The skill is intended for both groups:
 
 The approach builds on Digital Home Auditor's use of evidence, separate findings, scores, and ranked recommendations. A visible website fault can start an investigation. It does not establish that internal processes are failing or that the company lacks IT support.
 
-The resulting audit is intended to inform Automatify's outreach and marketing. Writing outreach guidance or messages is outside the skill's scope.
+The audit is intended to support business improvement decisions, consulting, outreach, and marketing. Writing outreach guidance or messages is outside the skill's scope.
 
 ## How it works
 
@@ -65,7 +65,7 @@ The intended audit contains:
 - Separate website health and operational opportunity scores, with the strength of supporting evidence and unknowns.
 - Ranked improvements, relevant Odoo options, implementation requirements, and estimated effort.
 
-`[placeholder]` Final report template, filenames, formats for saving findings and sources, how long evidence is kept, and reports for Automatify or the audited company.
+`[placeholder]` Final report template, filenames, formats for saving findings and sources, how long evidence is kept, and reports for the person conducting the audit or the company being audited.
 
 ## Setup
 
