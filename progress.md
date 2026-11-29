@@ -404,3 +404,9 @@ Recorded the rule in the checklist and README, including setup guidance. No web 
 Maksim approved adapting the original recommendation-ranking method: priority = benefit / (effort + cost rating + time rating). Benefit remains the 1–10 potential-business-benefit score; implementation ratings use 1–5, with higher meaning more demanding. Show people and prerequisites, order prerequisites before dependent actions, break ties using lower effort, and leave priority uncalculated when estimates lack support. Recommend only justified work without padding.
 
 Created the concise `references/recommendation-rubric.md`, with a labelled illustrative calculation, and linked it from the checklist and README. Concrete implementation bands and cost inclusions remain to be agreed. This priority calculation is separate from the headline Opportunity Score. Local calculation helpers and runtime behavior are not yet implemented.
+
+### Locked decision: setup-only cost rating, 2026-11-29
+
+Maksim selected setup costs only as the default cost basis, unless the user asks otherwise. Include paid implementation; internal staff time is reflected in effort. Show recurring fees separately, outside the action-priority calculation. Updated the recommendation rubric. Concrete 1–5 bands remain open.
+
+Maksim also suggested a mechanism to flag an apparently irrelevant or mistaken target, such as linkedin.com, and request confirmation before an expensive audit. Proposed next design: a short target-and-scope check, not a numerical suitability score. Ambiguous platform, directory, or profile targets need clarification; a platform can still be the intended business when explicitly confirmed. This proposal has not yet been locked.
