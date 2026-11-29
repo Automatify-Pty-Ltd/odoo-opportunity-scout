@@ -2,9 +2,9 @@
 
 ## Current State
 
-**Last Updated:** 2026-11-29, Australia/Sydney, adapting report structure and score presentation
+**Last Updated:** 2026-11-29, Australia/Sydney, preparing the first implementation plan
 **Session ID:** Not recorded
-**Active Feature:** Odoo Opportunity Scout, initial discovery
+**Active Feature:** Odoo Opportunity Scout, first implementation design
 
 ## Status
 
@@ -22,26 +22,23 @@
 
 ### What's In Progress
 
-- [ ] Define the first useful output and how Automatify will use it.
-  - Details: Develop an audit brief with evidence, hypotheses, scores, and ranked improvements. Outreach guidance is excluded. Audience and sharing format remain open.
-  - Blockers: None. Awaiting the next discovery answer.
-- [ ] Explore the new skill together, one question at a time.
-  - Details: Scope, evidence sources, hypotheses, scoring, recommendations, and validation remain open.
+- [ ] Review `SKILL-PLAN.md` before creating the main skill entrypoint and local helpers.
+  - Details: The core audit behavior is agreed. The new plan covers runtime instructions, capture, calculations, data validation, and a bounded pilot.
+  - Blockers: None. Plan review remains pending.
 
 ### What's Next
 
-1. Agree the first set of patterns and what each pattern tells the skill to check.
-2. Agree the first target businesses and the depth of research per company.
-3. Compare two or three approaches before selecting the skill design.
-4. Define scoring, evidence requirements, and how to handle missing or conflicting information.
-5. Agree example companies and what a useful result would contain before implementation.
+1. Review the first implementation plan.
+2. Define the saved JSON contract and write the concise skill entrypoint.
+3. Implement local capture, validation, and calculation helpers.
+4. Validate synthetic cases, then run a bounded public-site trial and inspect its artifacts.
 
 ## Blockers / Risks
 
 - [ ] Website faults may justify further research, but do not establish internal operational problems or poor provider performance.
 - [ ] Public sources may not reveal current Odoo usage, hosting, version, provider, or internal workflows. Keep these unknown unless supported.
-- [ ] A numerical score could hide weak evidence. Opportunity score meaning and separate confidence are agreed; formulas, aggregation, and confidence rules remain undecided.
-- [ ] Technical audit depth, research time, and available tools remain undecided.
+- [ ] A numerical score could hide weak evidence. Scores, aggregation, confidence, and priority rules are agreed; implementation must preserve evidence limits.
+- [ ] Research uses available tools with mandatory pauses on failures. Source ceilings are agreed; numerical time and monetary research budgets remain open.
 
 ## Decisions Made
 
@@ -56,7 +53,7 @@
   - Other businesses: Investigate possible operational improvements and whether Odoo could help.
 - **Scope boundary:** Outreach guidance and message drafting are out of scope. The skill produces an audit and recommendations, following an approach similar to Digital Home Auditor.
 - **Separate scores:** Score website health separately from operational opportunities, as confirmed by Maksim. Include website findings even when they have no clear Odoo connection.
-  - Latest confirmed structure: one headline Opportunity Score with supporting scores for distinct improvements; higher means stronger evidence of worthwhile improvements. Confidence is separate. Website health remains secondary and separate, with higher meaning fewer demonstrated issues. Formulas, weights, confidence rules, and bands remain undecided.
+  - Latest confirmed structure: one headline Opportunity Score with supporting scores for distinct improvements; higher means stronger evidence of worthwhile improvements. Confidence is separate. Website health remains secondary and separate, with higher meaning fewer demonstrated issues. Benefit bands, aggregation, confidence, and website calculations are agreed; see the current checklist and config.
 - **Pattern library:** Enumerate common patterns and ideas that guide checks of websites, systems, and public company information.
   - For each pattern, identify relevant Odoo solutions, rank them, and explain which evidenced issues or possible gaps each could address.
   - Separate observed issues from hypotheses about operations. Record what would confirm or contradict each hypothesis.
@@ -430,3 +427,9 @@ Approved ceilings by rating: total hands-on hours 2, 8, 24, 80, then unbounded; 
 Updated the audit checklist, recommendation rubric, question-library intake, and README to read configuration rather than treating printed defaults as fixed runtime values. Explicit audit-user requests override tunable settings for that run without rewriting the file; record effective settings with the audit. Required evidence, target confirmation, and web-tool failure pauses are not configurable switches. The future SKILL.md must load this config before intake. A main skill entrypoint and runtime config loader do not exist yet; this change adds data and guidance, not a runnable audit.
 
 Verification: parsed the saved JSON and checked configured defaults, depth ranges, positive headline count, ordered five-level thresholds, and boundary cases for all three implementation ratings. Relative document links resolve and all 32 question rows remain. This validates the configuration data and its documented rating interpretation, not a runtime loader or completed skill.
+
+### First implementation plan, 2026-11-29
+
+Maksim asked to continue after approving configuration. Read the plan and skill templates in `/Users/maksim/repos/skills-best-practices/skill/assets/`. Created a concise `SKILL-PLAN.md` adapting their workflow, selective loading, explicit checkpoints, JSON artifacts, and validation guidance without reproducing the large technique catalogue.
+
+The plan proposes a lean SKILL.md, saved-audit schema and short field reference, local capture/validation/calculation helpers, and focused verification. Web research stays with the agent's tools. Proposed run-folder naming is `./odoo-opportunity-audits/<company>-<date>/`, with a suffix for repeated runs. That naming, exact data schema, helper interfaces, and main skill remain design work; no runnable entrypoint or helper was added in this step. Updated the top of this log to reflect decisions already made rather than stale initial-discovery questions.

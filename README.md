@@ -49,6 +49,7 @@ odoo-opportunity-scout/
 ├── README.md                    # purpose, planned workflow, and project status
 ├── config.json                  # editable defaults, currency, and rating thresholds
 ├── audit-pattern-questions.md   # reusable audit and follow-up questions
+├── SKILL-PLAN.md                # proposed first implementation
 ├── progress.md                  # decisions, open questions, and research notes
 ├── references/
 │   ├── audit-checklist.md        # audit procedure and agreed scoring
@@ -104,6 +105,7 @@ Outreach guidance and message drafting are out of scope. Implementing fixes or c
 - [Draft report template](assets/report-template.md): one headline score, supporting opportunities, website health, evidence, scope, and ranked actions.
 - [Recommendation rubric](references/recommendation-rubric.md): priority calculation, dependencies, and estimates.
 - [Report writing rules](references/report-writing-rules.md): progressive detail, plain language, evidence, and score constraints.
+- [First implementation plan](SKILL-PLAN.md): proposed entrypoint, capture, helpers, and verification.
 - [Progress log](progress.md): confirmed decisions, open questions, and exploratory research.
 - Local exploration screenshots are stored in `.local/evidence/` and excluded from Git.
 - `[placeholder]` Usage guide and runtime implementation.
