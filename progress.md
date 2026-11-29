@@ -266,3 +266,11 @@ Publication completed on 29 November 2026: https://github.com/Automatify-Pty-Ltd
 ### Public skill audience clarification, 2026-11-29
 
 Maksim clarified that this is a public skill, not a skill intended only for Automatify. Updated the README's description of audit uses and report audiences accordingly. Automatify remains historical project context, not a restriction on who the skill serves. Outreach guidance and message drafting remain out of scope.
+
+### Locked decision: selective audit scope, 2026-11-29
+
+Maksim confirmed that the question table is a collection of reusable investigation options, not a checklist for every audit. The agent must adapt to the business context and accumulated evidence, choose a small, reasonable set of questions, and bound the work to avoid excessive cost and duration.
+
+Recorded this rule prominently before the question table and in the README workflow. Follow-up research must be useful enough to justify its cost; lower-priority questions may be replaced or deferred. Reports must identify what was explored, important areas deferred, and unknowns. An unexamined area must not be scored as healthy or faulty.
+
+The selective approach is locked. Default question counts, time limits, and research budgets remain undecided. All 32 question rows are retained.
