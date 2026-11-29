@@ -1,6 +1,6 @@
 # Audit checklist and scoring
 
-WIP, 29 November 2026. Workflow and score presentation reflect agreed decisions. Opportunity formulas, confidence rules, research budgets, and the website calculation below remain proposals or open decisions.
+WIP, 29 November 2026. Workflow and score presentation reflect agreed decisions. Individual opportunity scoring, confidence rules, research budgets, and the website calculation below remain proposals or open decisions.
 
 ## A. Establish the outcome and announce the route
 
@@ -55,11 +55,13 @@ Compare current-tool repairs or settings, connections between systems, relevant 
 
 ## F. Scores
 
-### Opportunity Score: agreed meaning, method open
+### Opportunity Score: aggregation agreed, individual scoring open
 
 Lead with one overall Opportunity Score, supported by scores for distinct improvements. Higher means stronger evidence of worthwhile improvements, considering likely benefit, evidence, and relevant solutions. Show confidence and its reason separately.
 
-Do not count repeated symptoms of one cause as separate benefits. More findings must not automatically raise the overall score. Keep website health outside the aggregation. Show the rubric, inputs, and calculation when available. Until opportunity criteria and aggregation are agreed, use `Not scored: scoring method not yet agreed`. Numerical design examples must be labelled illustrative.
+Average the three highest-scoring distinct, supported opportunities. If only one or two are scored, average those; do not pad the set. Show the contributing scores and count, for example `7/10, based on 3 opportunities` from 8, 7, and 6. If none can be scored, report `Not scored` rather than zero.
+
+Do not count symptoms of one cause as separate benefits. Keep website health outside the average. Individual scoring criteria remain open, so actual opportunity scores remain `Not scored: scoring method not yet agreed` until those criteria are approved. Numerical design examples must be labelled illustrative.
 
 ### Website health: proposed method, not approved
 

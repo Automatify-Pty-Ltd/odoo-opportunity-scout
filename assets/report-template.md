@@ -25,7 +25,7 @@ A higher score means stronger evidence of worthwhile improvements in the work ex
 | --- | --- | --- | --- |
 | {{O_ID_AND_IMPROVEMENT}} | {{FINDING_IDS}} | {{SCORE_OR_NOT_SCORED}} | {{ASSESSMENT}} |
 
-**Calculation:** {{RUBRIC_INPUTS_AND_AGGREGATION_OR_REASON_NOT_SCORED}}
+**Calculation:** {{TOP_THREE_SCORES_OR_FEWER_THEIR_AVERAGE_AND_CONTRIBUTING_COUNT_OR_REASON_NOT_SCORED}}
 
 <!-- Score distinct opportunities, not perspectives. Avoid counting one cause repeatedly. Keep website health outside the aggregation. -->
 

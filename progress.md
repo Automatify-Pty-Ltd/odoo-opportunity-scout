@@ -334,3 +334,9 @@ Retained the agreed headline Opportunity Score, separate confidence and website 
 ### Concise agent guidance, 2026-11-29
 
 Maksim requested cutting instruction volume to roughly the size of the original documents or less. Shortened the writing rules, report template, and checklist. Kept the approved route, selective research, evidence distinctions, headline Opportunity Score, separate confidence and website health, and concrete recommendations. Removed repeated explanations, extended examples, and unapproved score bands. Each document now owns its main purpose: writing, output structure, or investigation and scoring. Future agent-facing documents should use the reference's length as a budget and avoid repeating rules maintained elsewhere.
+
+### Locked decision: average up to three strongest opportunities, 2026-11-29
+
+Maksim approved averaging the three strongest distinct opportunity scores for the headline Opportunity Score. Use fewer when fewer are supported and scored, show the contributing count and scores, and do not pad the set. If none can be scored, report Not scored rather than zero. Website health remains outside the calculation, and confidence remains separate. Individual opportunity scoring criteria remain open; approval of the averaging method does not approve the illustrative individual scores.
+
+Updated the checklist, report-template calculation field, and README. Kept the rule in the checklist rather than repeating it across the writing guidance.
