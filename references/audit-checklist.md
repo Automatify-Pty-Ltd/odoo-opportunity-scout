@@ -83,10 +83,10 @@ Higher means fewer demonstrated website issues within the assessed scope.
 
 Use the lowest supported result within each assessed W area. Unresolved necessary checks leave that area unknown. Assign each fault to one primary area; explain any separate effect before counting it elsewhere.
 
-Score = `10 × earned points / (2 × assessed areas)`. Report assessed versus applicable areas, tested tasks, and unknowns. If none can be assessed, use `Not scored: insufficient evidence`. Mark partial results provisional. Do not compare differing scopes as equivalent or drop a failed check to improve the score. Website-health bands remain undecided.
+Score = `10 × earned points / (2 × assessed areas)`. Show assessed versus applicable areas, tasks, and unknowns. With none assessed, report `Not scored: insufficient evidence`. Partial results are provisional. Compare equivalent scopes only; never drop failed checks to improve a score. Website bands remain open.
 
 ## G. Recommend and report
 
 Rank concrete actions linked to findings or explicitly conditional hypotheses. Explain likely benefit, effort, cost, time, people, prerequisites, and estimate assumptions. Explain ranking ties and dependencies. Detailed ranking rules remain `[placeholder]`. Surface urgent findings regardless of the headline score.
 
-Apply [the writing rules](report-writing-rules.md) and [report template](../assets/report-template.md). Include explored perspectives, sources, access limits, and open questions. Outreach guidance is excluded. Capture, packaging, and runtime tools remain undecided.
+Apply [the writing rules](report-writing-rules.md) and [report template](../assets/report-template.md). Automatically save each audit’s report and evidence in a new run directory under the user’s working folder, outside the installed skill. Announce the location, preserve earlier runs, and link results at completion. Outreach guidance is excluded. Formats, folder naming, and runtime tools remain open.

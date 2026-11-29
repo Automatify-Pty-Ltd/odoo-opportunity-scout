@@ -10,6 +10,7 @@ A higher score means greater potential business benefit from supported improveme
 
 **Confidence:** {{LEVEL_AND_REASON}} · **Date:** {{DATE}}
 **Depth and scope:** {{CHOSEN_ROUTE_SELECTED_INVESTIGATIONS_AND_MAIN_LIMIT}}
+**Saved audit:** {{ACTUAL_RUN_DIRECTORY_AND_EVIDENCE_LINK}}
 
 > {{MAIN_REASON_FOR_THE_RESULT}}
 
