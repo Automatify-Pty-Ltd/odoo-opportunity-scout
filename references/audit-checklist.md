@@ -55,13 +55,13 @@ Compare current-tool repairs or settings, connections between systems, relevant 
 
 ## F. Scores
 
-### Opportunity Score: aggregation agreed, individual scoring open
+### Opportunity Score: benefit and aggregation agreed, scoring anchors open
 
-Lead with one overall Opportunity Score, supported by scores for distinct improvements. Higher means stronger evidence of worthwhile improvements, considering likely benefit, evidence, and relevant solutions. Show confidence and its reason separately.
+Score each distinct opportunity on potential business benefit supported by evidence. Effort, cost, and time affect action priority separately; easier work does not receive extra benefit points. Show confidence and its reason separately. Lead with one overall Opportunity Score summarizing the strongest opportunities.
 
 Average the three highest-scoring distinct, supported opportunities. If only one or two are scored, average those; do not pad the set. Show the contributing scores and count, for example `7/10, based on 3 opportunities` from 8, 7, and 6. If none can be scored, report `Not scored` rather than zero.
 
-Do not count symptoms of one cause as separate benefits. Keep website health outside the average. Individual scoring criteria remain open, so actual opportunity scores remain `Not scored: scoring method not yet agreed` until those criteria are approved. Numerical design examples must be labelled illustrative.
+Do not count symptoms of one cause as separate benefits. Keep website health outside the average. Benefit scoring anchors remain open, so actual opportunity scores remain `Not scored: scoring method not yet agreed` until those criteria are approved. Numerical design examples must be labelled illustrative.
 
 ### Website health: proposed method, not approved
 

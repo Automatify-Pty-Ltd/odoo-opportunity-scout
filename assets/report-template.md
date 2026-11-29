@@ -6,7 +6,7 @@
 
 ## Opportunity Score: {{SCORE_OR_NOT_SCORED}}
 
-A higher score means stronger evidence of worthwhile improvements in the work examined.
+A higher score means greater potential business benefit from supported improvements in the work examined. Confidence is shown separately.
 
 **Confidence:** {{LEVEL_AND_REASON}} · **Date:** {{DATE}}
 **Depth and scope:** {{CHOSEN_ROUTE_SELECTED_INVESTIGATIONS_AND_MAIN_LIMIT}}
