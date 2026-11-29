@@ -330,3 +330,7 @@ Maksim explicitly requested learning from `/Users/maksim/repos/digital-home-audi
 Carried over its concrete guidance on plain words, evidence instead of adjectives, readable sentences, direct statements, punctuation, specific endings, and writing for a reader with no prior context. Added short examples for website and operational findings. Adapted source attribution so the report avoids framework commentary while retaining evidence links, attributed claims, and benchmark limitations.
 
 Retained the agreed headline Opportunity Score, separate confidence and website health, selective scope, explicit unknowns, current-tool and Odoo comparisons, cost assumptions, and sample-report lessons. Rules now apply before the first audit presentation, recommendations, audit-related answers, and saved reports. Scoring formulas and runtime implementation remain open.
+
+### Concise agent guidance, 2026-11-29
+
+Maksim requested cutting instruction volume to roughly the size of the original documents or less. Shortened the writing rules, report template, and checklist. Kept the approved route, selective research, evidence distinctions, headline Opportunity Score, separate confidence and website health, and concrete recommendations. Removed repeated explanations, extended examples, and unapproved score bands. Each document now owns its main purpose: writing, output structure, or investigation and scoring. Future agent-facing documents should use the reference's length as a budget and avoid repeating rules maintained elsewhere.
