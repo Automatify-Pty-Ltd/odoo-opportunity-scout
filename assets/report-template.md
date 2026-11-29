@@ -2,6 +2,8 @@
 
 # Improvement opportunity audit of {{COMPANY}}
 
+{{ONE_SENTENCE_EXPLAINING_WHAT_THIS_REPORT_ASSESSES_AND_THE_DECISION_IT_SUPPORTS}}
+
 ## Opportunity Score: {{SCORE_OR_NOT_SCORED}}
 
 A higher Opportunity Score means stronger evidence of worthwhile improvements in the work examined. It considers likely benefit, supporting evidence, and relevant solutions. Confidence describes how certain the assessment is and is shown separately.
@@ -33,15 +35,19 @@ A higher Opportunity Score means stronger evidence of worthwhile improvements in
 
 **Coverage:** {{SELECTED_QUESTIONS_TASKS_CHECKED_AND_MATERIAL_LIMITS}}.
 
+{{EXPLAIN_WHICH_OPPORTUNITIES_OR_SCORES_A_MATERIAL_EVIDENCE_LIMIT_AFFECTS_AND_WHICH_REMAIN_SUPPORTED}}
+
 <!-- This table contains distinct improvement opportunities, not a score for every perspective or question. Do not count several symptoms of one cause as several benefits. Do not average website health into the Opportunity Score. More findings do not automatically raise the score. The opportunity and aggregation formulas are not approved yet: until they are, report Not scored and explain why. Review examples may use numbers only if prominently marked illustrative. -->
 
 ## 2. Opportunities and their supporting evidence
 
-<!-- One block per distinct opportunity. Include only opportunities supported enough to discuss. An observed fault does not prove its cause or a financial impact. Separate improvements that can proceed from ideas needing further evidence. -->
+<!-- One block per distinct opportunity. Use concrete steps such as product page → enquiry form → reported staff review, marking where observation stops. Do not infer that an internal email sequence or system connection is absent because no public evidence shows it. Include only opportunities supported enough to discuss. An observed fault does not prove its cause or a financial impact. Separate improvements that can proceed from ideas needing further evidence. -->
 
 ### {{O_ID}}. {{DESCRIBE_THE_IMPROVEMENT_IN_EVERYDAY_WORDS}}
 
 - **Task and people affected:** {{WHO_DOES_WHAT_AND_WHERE_THE_DIFFICULTY_OCCURS}}.
+- **Current steps:** {{THE_OBSERVED_CUSTOMER_OR_STAFF_PATH_WITH_UNOBSERVED_STEPS_LABELLED_REPORTED_OR_UNKNOWN}}.
+- **What already works:** {{RELEVANT_STRENGTH_OR_CAPABILITY_TO_PRESERVE_OR_NOT_ESTABLISHED}}.
 - **Evidence:** {{FINDING_IDS_SOURCE_IDS_DATES_AND_OBSERVATIONS_OR_ATTRIBUTED_REPORTS}}.
 - **Possible benefit:** {{EXPECTED_CHANGE_AND_SUPPORTING_REASONING_WITH_UNMEASURED_EFFECTS_LABELLED}}.
 - **Hypothesis:** {{POSSIBLE_CAUSE_OR_GAP_AND_WHAT_REMAINS_UNCONFIRMED}}.
@@ -98,6 +104,8 @@ A higher website-health score means fewer or less serious demonstrated website i
 | --- | --- | --- | --- | --- |
 | {{RANK}} | {{R_ID_ACTION_AND_O_G_OR_H_IDS}} | {{BENEFIT_AND_BASIS}} | {{ESTIMATES_ASSUMPTIONS_OR_UNKNOWN}} | {{WHO_AND_WHAT_IS_NEEDED_FIRST}} |
 
+**Ranking basis:** {{WHY_THE_OPTIONS_ARE_IN_THIS_ORDER_INCLUDING_ANY_TIE_BREAK_OR_DEPENDENCY_OVERRIDE}}.
+
 **Start here:** {{THE_SAME_NEXT_ACTION_AS_THE_OPENING_AND_WHY_IT_COMES_FIRST}}.
 
 ### {{R_ID}}. {{SPECIFIC_ACTION}}
@@ -108,7 +116,9 @@ A higher website-health score means fewer or less serious demonstrated website i
 
 **Odoo fit:** {{CAPABILITY_CURRENT_DOCUMENTATION_RELEVANT_VERSION_AND_WHAT_MUST_BE_CONFIRMED}}.
 
-**Estimate basis and dependencies:** {{EFFORT_COST_TIME_PEOPLE_EXISTING_CAPABILITIES_TO_PRESERVE_AND_UNKNOWNS}}.
+**Estimate basis and dependencies:** {{ESTIMATES_CURRENCY_INCLUDED_WORK_ONE_OFF_AND_RECURRING_CHARGES_HANDS_ON_VERSUS_ELAPSED_TIME_PEOPLE_PREREQUISITES_AND_UNKNOWNS}}.
+
+<!-- Explain any shorthand. State whether estimates include staff or contractor work. Keep these instructions out of the completed report. -->
 
 **What success would look like:** {{OBSERVABLE_RESULT_OR_MEASUREMENT}}.
 

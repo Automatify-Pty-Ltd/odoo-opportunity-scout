@@ -314,3 +314,11 @@ Authoring comments explain how to fill the report without forcing every research
 Updated README and question-table guidance to match. The skill is still WIP, with no executable SKILL.md. Storage, capture behavior, numerical research budgets, scoring formulas, and final packaging remain open.
 
 Verification: read the saved template, writing rules, and reconciled checklist; all relative document links resolve. All 32 pattern rows are retained. Checked that current guidance does not instruct the agent to calculate operational-health points or combine website health with opportunity value. No actual audit, score computation, or executable skill is claimed by these draft documents.
+
+### Lessons from the sample audit report, 2026-11-29
+
+Maksim recommended the sample report in `/Users/maksim/repos/wiki/digital-home-audits`, saying he liked it. Located and read `setoutdigital-com-au-2026-10-25/report.md`. Reviewed it as a writing and report-design example, not as a newly verified audit of that company.
+
+Useful patterns: a plain explanation of the report's purpose, a prominent score with a concise reason, explicit customer paths, evidence attached to score reasoning, acknowledgement of existing strengths, specific ranked work, and explanations for ranking ties and dependencies. Adapted these in `assets/report-template.md` and `references/report-writing-rules.md`.
+
+Added guidance to identify exactly which finding or score an evidence limitation affects. Also clarified currency, cost inclusions, recurring charges, hands-on effort versus delivery time, and the need to label unobserved journey steps. Do not infer absent internal systems or follow-up from absent public content. No company-specific facts, prices, statistics, or scoring formula were copied into the reusable template. These changes do not settle the open scoring methods.

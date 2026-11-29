@@ -31,6 +31,15 @@ Read before producing an audit presentation or filling [the report template](../
 17. Describe only tools, access, files, and capture choices actually used. Do not copy the original auditor's reading methods, output filenames, or capture consent as though this skill had implemented them. Storage, tools, and packaging remain open decisions.
 18. Keep outreach guidance and message drafting out of the report. Audit recommendations do not authorise implementation, account access, form submission, purchases, or contacting others.
 
+## Make the explanation and actions concrete
+
+- Add one short purpose sentence near the title. Keep the headline result visible immediately after it.
+- Trace relevant customer or staff steps in order. Name the point where an observed path ends and a reported or unknown internal step begins. Several buttons can lead to one destination; count the underlying mechanism rather than treating every label as a separate capability.
+- Explain each supported score with a concrete finding. Mention existing strengths alongside weaknesses so recommendations preserve useful work.
+- State exactly which finding or score an evidence limit affects. One inaccessible source need not make unrelated, well-supported findings uncertain. Headline confidence must still reflect material uncertainty in its contributing opportunities.
+- Make recommended work specific enough to understand and review. Explain ranking ties and dependency overrides. Define estimate shorthand, currency, included work, one-off and recurring costs, and hands-on effort versus elapsed time. A free software feature does not establish a zero-cost implementation.
+- Do not infer absent internal capabilities from absent public content. For example, no visible email signup does not establish that the business has no email list or follow-up process. Preserve direct attribution for benchmarks and avoid turning external figures into measurements of the audited business.
+
 ## Check before delivery
 
 Read the opening without the rest of the report. Can a new reader understand the business, score direction, main opportunity, confidence, and assessment limits? Trace each recommendation to a finding and each finding to evidence. Check that the same problem has not been counted twice, that unknowns remain visible, and that no illustrative score appears as a calculated result.
