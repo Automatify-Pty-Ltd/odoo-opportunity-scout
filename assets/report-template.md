@@ -87,7 +87,7 @@ Higher website health means fewer demonstrated website issues in the assessed wo
 {{WHAT_TO_CHANGE_WHY_AND_WHICH_FINDINGS_IT_ADDRESSES}}
 
 **Options in recommended order:** {{CURRENT_TOOL_CHANGES_CONNECTIONS_AND_RELEVANT_ODOO_OPTIONS_WITH_DOCUMENTED_FIT}}
-**Estimate basis:** {{CURRENCY_INCLUDED_WORK_ONE_OFF_AND_RECURRING_COSTS_HANDS_ON_VERSUS_ELAPSED_TIME_AND_UNKNOWNS}}
+**Estimate basis:** {{CURRENCY_SETUP_COSTS_INCLUDED_WORK_HANDS_ON_VERSUS_ELAPSED_TIME_AND_UNKNOWNS}}
 **Success measure:** {{OBSERVABLE_RESULT}}
 
 ## 7. Questions answered and follow-up needed

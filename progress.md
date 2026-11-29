@@ -410,3 +410,13 @@ Created the concise `references/recommendation-rubric.md`, with a labelled illus
 Maksim selected setup costs only as the default cost basis, unless the user asks otherwise. Include paid implementation; internal staff time is reflected in effort. Show recurring fees separately, outside the action-priority calculation. Updated the recommendation rubric. Concrete 1–5 bands remain open.
 
 Maksim also suggested a mechanism to flag an apparently irrelevant or mistaken target, such as linkedin.com, and request confirmation before an expensive audit. Proposed next design: a short target-and-scope check, not a numerical suitability score. Ambiguous platform, directory, or profile targets need clarification; a platform can still be the intended business when explicitly confirmed. This proposal has not yet been locked.
+
+### Clarification: exclude recurring fees entirely by default, 2026-11-29
+
+Maksim clarified that recurring fees should be excluded from the default analysis completely, not merely shown outside the priority calculation. Include them only if the audit user asks otherwise. Updated the recommendation rubric, README, and report estimate field. This supersedes the earlier instruction to show recurring fees separately. Setup cost remains the default cost basis, including paid implementation; internal staff time is effort.
+
+### Locked decision: target and scope check, 2026-11-29
+
+Maksim approved a short target check before research, without another numerical suitability score. A clear business and supported goal proceed to intake. If a platform, directory, company profile, or mismatched URL leaves the intended target unclear, explain and ask for clarification, then wait. A confirmed platform business remains a valid target. For out-of-scope work, explain the boundary and request a supported goal. A generic linkedin.com URL should prompt clarification of LinkedIn itself versus another business found there.
+
+Added this to the checklist's intake and README. Existing-context answers should be reused. Trimmed repetitive checklist wording to keep the document close to the reference length.

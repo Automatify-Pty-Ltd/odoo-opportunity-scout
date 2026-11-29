@@ -1,24 +1,24 @@
 # Audit checklist and scoring
 
-WIP, 29 November 2026. Opportunity scoring, website scoring, confidence, and source limits are agreed. Time and cost limits remain open.
+WIP, 29 November 2026. Research time and cost limits remain open.
 
 ## A. Establish the outcome and announce the route
 
-Identify the company and website. Ask for the desired outcome and audit depth, reusing answers supplied:
+Confirm company, website, and desired outcome, reusing supplied context. If a platform, directory, profile, or mismatched URL leaves the target unclear, ask and wait. A confirmed platform business can be audited. For out-of-scope work, explain the boundary and request a supported goal. Then ask for audit depth:
 
 - Quick scan: 1–2 questions; up to 5 pages or sources.
 - Focused audit (default): 3–5 questions; up to 10 pages or sources.
 - Broader audit: 6–8 questions; up to 20 pages or sources.
 
-Counts refer to investigation questions. Announce the outcome, depth, and whether the default was applied before research. Other unanswered questions remain open. Record Odoo use, non-use, or unknown with dated evidence.
+Announce outcome, depth, and whether the default was applied before research. Keep unanswered decisions open. Record Odoo use, non-use, or unknown with dated evidence.
 
-Use the agent's available search and browser tools; no bundled web-fetching stack is required. If either is unavailable, fails technically, or is blocked, explain the issue and pause. Wait for user feedback before continuing, retrying, switching methods, or skipping.
+Use available search and browser tools. Dedicated page-reading tools are not required. If either is unavailable, fails technically, or is blocked, explain the issue and pause. Wait for user feedback before continuing, retrying, switching methods, or skipping.
 
 ## B. Select and bound the investigation
 
-Select from [the pattern questions](../audit-pattern-questions.md) using context, evidence, likely value, and budget. Record question IDs, perspectives, tasks, and selection reasons.
+Select [pattern questions](../audit-pattern-questions.md) by context, evidence, value, and budget. Record IDs, perspectives, tasks, and selection reasons.
 
-Replace lower-value checks as evidence develops. Stop with sufficient evidence, little remaining research value, or exhausted budget. Report deferred areas and sources used against the ceiling; count company pages, reviews, documents, and vendor documentation. Follow the pause rule for access failures. Time and cost limits remain `[placeholder]`.
+Replace lower-value checks as evidence develops. Stop with sufficient evidence, little research value, or exhausted budget. Report deferred areas and sources used; count company pages, reviews, documents, and vendor documentation. Access failures require the pause above.
 
 ## C. Record evidence and uncertainty
 
@@ -89,6 +89,6 @@ Score = `10 × earned points / (2 × assessed areas)`. Show assessed versus appl
 
 ## G. Recommend and report
 
-Read [the recommendation rubric](recommendation-rubric.md) to rank actions by benefit divided by effort, cost rating, and time rating combined. Show people, prerequisites, estimates, and assumptions. Concrete implementation bands remain open.
+Rank actions using [the recommendation rubric](recommendation-rubric.md). Show people, prerequisites, estimates, and assumptions. Implementation bands remain open.
 
 Apply [the writing rules](report-writing-rules.md) and [report template](../assets/report-template.md). Save `report.md`, `audit.json`, and `evidence/` under the user’s working directory, outside the skill. Preserve earlier runs; announce the new folder and link results. Keep report and JSON consistent. Outreach guidance is excluded. Schema and folder naming remain open.

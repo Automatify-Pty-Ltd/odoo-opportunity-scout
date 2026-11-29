@@ -10,7 +10,7 @@ Read when ranking actions after the audit. Each action must link to a finding or
 | --- | --- |
 | Benefit | The supported 1–10 potential-business-benefit score. Explain which opportunity the action addresses and the benefit it can actually deliver. |
 | Effort | Hands-on implementation work, rated 1–5. |
-| Cost rating | One-off setup costs only, rated 1–5, unless the user requests another basis. Include paid implementation; treat internal staff time as effort. Show recurring fees separately, outside the priority calculation. |
+| Cost rating | One-off setup costs including paid implementation, rated 1–5. Treat internal staff time as effort. Exclude recurring fees from the analysis entirely unless the user requests them. |
 | Time rating | Elapsed time until the improvement can be used, rated 1–5. |
 
 Higher implementation ratings mean more demanding work. Concrete bands are `[placeholder]`. Keep confidence separate from benefit and priority. Do not automatically give a small preparatory action the full benefit of a larger project.
