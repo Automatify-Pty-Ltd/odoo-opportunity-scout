@@ -1,14 +1,14 @@
 # Audit checklist and scoring
 
-WIP, 29 November 2026. Opportunity scoring and confidence are agreed. Research budgets and website scoring remain open or proposed.
+WIP, 29 November 2026. Opportunity scoring, confidence, and source limits are agreed. Website scoring remains proposed; time and cost limits remain open.
 
 ## A. Establish the outcome and announce the route
 
 Identify the company and website. Ask for the desired outcome and audit depth, reusing answers supplied:
 
-- Quick scan: 1–2 selected investigation questions.
-- Focused audit: 3–5 questions. Apply this default if depth is unanswered.
-- Broader audit: 6–8 questions, requiring more time and cost.
+- Quick scan: 1–2 questions; up to 5 pages or sources.
+- Focused audit (default): 3–5 questions; up to 10 pages or sources.
+- Broader audit: 6–8 questions; up to 20 pages or sources.
 
 Counts refer to investigation questions. Announce the outcome, depth, and whether the default was applied before research. Other unanswered questions remain open. Record Odoo use, non-use, or unknown with dated evidence.
 
@@ -16,7 +16,7 @@ Counts refer to investigation questions. Announce the outcome, depth, and whethe
 
 Select from [the pattern questions](../audit-pattern-questions.md) using context, evidence, likely value, and budget. Record question IDs, perspectives, tasks, and selection reasons.
 
-Replace lower-value checks as evidence develops. Stop with sufficient evidence, little value in further research, unavailable access, or exhausted budget. Report important areas deferred. Time, page, and cost limits remain `[placeholder]`.
+Replace lower-value checks as evidence develops. Stop with sufficient evidence, little value in further research, unavailable access, or exhausted budget. Report important areas deferred and sources inspected against the limit. Count company pages, reviews, documents, and vendor documentation. These are ceilings, not targets; stop earlier with enough evidence. Time and cost limits remain `[placeholder]`.
 
 ## C. Record evidence and uncertainty
 
@@ -47,15 +47,15 @@ Record tasks and conditions. Limited security or accessibility checks do not est
 
 ## E. Operational opportunities and solutions
 
-For each distinct opportunity, explain the affected task, evidence, possible benefit, uncertainty, and next check. Identify useful existing capabilities to preserve. Research documented technology limitations, then check whether company-specific evidence supports them.
+Explain each opportunity’s task, evidence, benefit, uncertainty, next check, and capabilities to preserve. Research documented technology limitations, then check whether company-specific evidence supports them.
 
-Compare current-tool repairs or settings, connections between systems, relevant Odoo capabilities, and custom work where justified. Existing Odoo users may need configuration rather than replacement. Other businesses need verified requirements before an adoption recommendation. Software availability alone does not establish need or fit.
+Compare current-tool repairs or settings, connections between systems, relevant Odoo capabilities, and custom work where justified. Existing Odoo users may need configuration; other businesses need verified requirements before adoption. Software availability alone does not establish fit.
 
 ## F. Scores
 
 ### Opportunity Score
 
-Score each distinct opportunity on supported potential business benefit. Effort, cost, and time affect action priority separately. Show confidence and a short reason separately:
+Score each distinct opportunity on supported potential business benefit. Effort, cost, and time affect action priority separately. Give confidence with a reason:
 
 - **High:** current evidence supports the problem and likely scale of benefit.
 - **Medium:** the problem is supported; benefit partly depends on unverified assumptions.

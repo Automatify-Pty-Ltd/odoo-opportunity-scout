@@ -59,6 +59,7 @@ Higher website health means fewer demonstrated website issues in the assessed wo
 | {{AREA}} | {{Q_ID_AND_TASK}} | {{CLUE}} | {{RESULT}} |
 
 **Important areas deferred:** {{AREAS_AND_REASONS}}
+**Research budget:** {{SOURCES_INSPECTED_VERSUS_LIMIT_AND_QUESTIONS_UNFINISHED}}
 
 | Source attempted | Method | Result and access date | Limitation and affected findings |
 | --- | --- | --- | --- |

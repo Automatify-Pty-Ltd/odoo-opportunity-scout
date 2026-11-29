@@ -31,7 +31,7 @@ Before the main workflow, ask what outcome the user wants and how deeply to inve
 
 If no depth answer is received, apply Focused audit. This fallback applies to audit depth; it does not supply missing required inputs or answer other open questions. Always announce the chosen route before proceeding: the desired outcome, selected depth, and whether the depth was chosen by the user or applied by default. For example: “I’ll investigate website problems and possible operational improvements using a Focused audit of 3–5 questions. I’m applying the default depth because none was specified.”
 
-**Still open:** time limits, research budgets, and the exact outcome choices offered at intake. The depth choices, Focused default, and route announcement are locked.
+Source ceilings per company are 5 for Quick scan, 10 for Focused, and 20 for Broader, including company pages, reviews, documents, and vendor documentation. Stop earlier when evidence is sufficient and report unfinished questions at the limit. See the [checklist](references/audit-checklist.md). Time and cost limits and exact outcome choices remain open.
 
 ## Question table
 
