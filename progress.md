@@ -322,3 +322,11 @@ Maksim recommended the sample report in `/Users/maksim/repos/wiki/digital-home-a
 Useful patterns: a plain explanation of the report's purpose, a prominent score with a concise reason, explicit customer paths, evidence attached to score reasoning, acknowledgement of existing strengths, specific ranked work, and explanations for ranking ties and dependencies. Adapted these in `assets/report-template.md` and `references/report-writing-rules.md`.
 
 Added guidance to identify exactly which finding or score an evidence limitation affects. Also clarified currency, cost inclusions, recurring charges, hands-on effort versus delivery time, and the need to label unobserved journey steps. Do not infer absent internal systems or follow-up from absent public content. No company-specific facts, prices, statistics, or scoring formula were copied into the reusable template. These changes do not settle the open scoring methods.
+
+### Report-writing rules adapted directly from the original, 2026-11-29
+
+Maksim explicitly requested learning from `/Users/maksim/repos/digital-home-auditor/references/report-writing-rules.md` and generating the new skill's rules. Re-read the source and revised the existing `references/report-writing-rules.md` rather than creating a duplicate.
+
+Carried over its concrete guidance on plain words, evidence instead of adjectives, readable sentences, direct statements, punctuation, specific endings, and writing for a reader with no prior context. Added short examples for website and operational findings. Adapted source attribution so the report avoids framework commentary while retaining evidence links, attributed claims, and benchmark limitations.
+
+Retained the agreed headline Opportunity Score, separate confidence and website health, selective scope, explicit unknowns, current-tool and Odoo comparisons, cost assumptions, and sample-report lessons. Rules now apply before the first audit presentation, recommendations, audit-related answers, and saved reports. Scoring formulas and runtime implementation remain open.
