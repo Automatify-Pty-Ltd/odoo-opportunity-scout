@@ -25,7 +25,7 @@ The proposed workflow is:
 2. **Gather evidence.** Follow relevant website journeys and examine public sources such as company documents, reviews, job advertisements, and software case studies. Record source dates, screenshots, reproduction conditions, and gaps in access. Apply the depth-specific source ceilings in the [checklist](references/audit-checklist.md). Use the agent’s available search and browser tools. If either is unavailable, fails technically, or is blocked, explain the issue and pause until user feedback before continuing or trying another method. `[placeholder]` Time and cost limits.
 3. **Investigate patterns.** Use the [audit question table](audit-pattern-questions.md) as a menu, not a checklist. Select a small set of relevant questions based on the business context, evidence, and time and research budget. Adapt that selection as findings develop; do not investigate every row. State which perspectives were explored and which important areas were deferred. `[placeholder]` Time and cost limits for each depth. Use the combined evidence to form hypotheses, meaning possible explanations to verify, and identify follow-up questions. Research known limitations of detected technologies and check whether company-specific evidence supports them.
 4. **Lead with one Opportunity Score.** Score potential business benefit, then average the three strongest distinct, supported opportunities, using fewer when fewer are scored. Show the contributing count and confidence separately. Keep website health secondary and separate, with higher scores meaning fewer demonstrated website issues. Perspectives do not each require a score. See the [draft audit checklist](references/audit-checklist.md). The checklist defines benefit bands with examples.
-5. **Rank improvements.** Connect each recommendation to its supporting findings. Compare relevant Odoo solutions with improvements to existing tools. Consider expected benefit, effort, cost, time, people required, and dependencies. `[placeholder]` Ranking formula, recommendation count, and estimation rules.
+5. **Rank improvements.** Connect each recommendation to its supporting findings. Compare relevant Odoo solutions with improvements to existing tools. Consider expected benefit, effort, cost, time, people required, and dependencies. Use the [recommendation rubric](references/recommendation-rubric.md) to balance benefit against effort, cost, and time. `[placeholder]` Concrete implementation bands and estimation rules.
 6. **Deliver the audit.** Use the [draft report template](assets/report-template.md) and [writing rules](references/report-writing-rules.md). Lead with the overall Opportunity Score, confidence, main reason, and next action, then reveal supporting findings, website health, scope, and ranked recommendations. Automatically save each audit’s report and evidence folder in a new run directory under the user’s working folder. Announce the location and preserve earlier runs. Save `report.md`, `audit.json`, and `evidence/`. `[placeholder]` Exact run-folder naming and JSON schema.
 
 ## Example
@@ -51,6 +51,7 @@ odoo-opportunity-scout/
 ├── progress.md                  # decisions, open questions, and research notes
 ├── references/
 │   ├── audit-checklist.md        # audit procedure and agreed scoring
+│   ├── recommendation-rubric.md  # action ranking and estimate requirements
 │   └── report-writing-rules.md   # evidence, clarity, and report constraints
 ├── assets/
 │   └── report-template.md        # headline result, then supporting detail
@@ -94,9 +95,10 @@ Outreach guidance and message drafting are out of scope. Implementing fixes or c
 - [Audit patterns and follow-up questions](audit-pattern-questions.md): 32 reusable investigation recipes, evidence sources, hypotheses, and solution questions.
 - [Draft audit checklist](references/audit-checklist.md): selective checks, evidence rules, opportunity score structure, and website-health calculation.
 - [Draft report template](assets/report-template.md): one headline score, supporting opportunities, website health, evidence, scope, and ranked actions.
+- [Recommendation rubric](references/recommendation-rubric.md): priority calculation, dependencies, and estimates.
 - [Report writing rules](references/report-writing-rules.md): progressive detail, plain language, evidence, and score constraints.
 - [Progress log](progress.md): confirmed decisions, open questions, and exploratory research.
 - Local exploration screenshots are stored in `.local/evidence/` and excluded from Git.
-- `[placeholder]` Usage guide, final scoring rubric, and recommendation rubric.
+- `[placeholder]` Usage guide and final implementation rating bands.
 
 License: `[placeholder]`.

@@ -398,3 +398,9 @@ Updated the checklist, README, and report's structured-data link. The next desig
 Maksim selected the agent's available search and browser tools rather than a bundled web-fetching stack. He explicitly requires always flagging unavailable tools, technical issues, or blocks, then pausing and waiting for user feedback before proceeding. Do not silently retry, switch methods, skip the affected work, or continue the audit without that feedback. Explain the actual failure and affected work. This user-directed pause replaces automatic fallback or skip behavior; it does not concern ordinary local document editing.
 
 Recorded the rule in the checklist and README, including setup guidance. No web research was attempted during this documentation update. Local helpers for capture or score calculations are a separate implementation choice.
+
+### Locked decision: action-priority formula, 2026-11-29
+
+Maksim approved adapting the original recommendation-ranking method: priority = benefit / (effort + cost rating + time rating). Benefit remains the 1–10 potential-business-benefit score; implementation ratings use 1–5, with higher meaning more demanding. Show people and prerequisites, order prerequisites before dependent actions, break ties using lower effort, and leave priority uncalculated when estimates lack support. Recommend only justified work without padding.
+
+Created the concise `references/recommendation-rubric.md`, with a labelled illustrative calculation, and linked it from the checklist and README. Concrete implementation bands and cost inclusions remain to be agreed. This priority calculation is separate from the headline Opportunity Score. Local calculation helpers and runtime behavior are not yet implemented.

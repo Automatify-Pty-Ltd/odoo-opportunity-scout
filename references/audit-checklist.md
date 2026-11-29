@@ -89,6 +89,6 @@ Score = `10 × earned points / (2 × assessed areas)`. Show assessed versus appl
 
 ## G. Recommend and report
 
-Rank concrete actions linked to findings or explicitly conditional hypotheses. Explain likely benefit, effort, cost, time, people, prerequisites, and estimate assumptions. Explain ranking ties and dependencies. Detailed ranking rules remain `[placeholder]`. Surface urgent findings regardless of the headline score.
+Read [the recommendation rubric](recommendation-rubric.md) to rank actions by benefit divided by effort, cost rating, and time rating combined. Show people, prerequisites, estimates, and assumptions. Concrete implementation bands remain open.
 
 Apply [the writing rules](report-writing-rules.md) and [report template](../assets/report-template.md). Save `report.md`, `audit.json`, and `evidence/` under the user’s working directory, outside the skill. Preserve earlier runs; announce the new folder and link results. Keep report and JSON consistent. Outreach guidance is excluded. Schema and folder naming remain open.
