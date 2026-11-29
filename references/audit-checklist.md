@@ -1,6 +1,6 @@
 # Audit checklist and scoring
 
-WIP, 29 November 2026. Opportunity bands and aggregation are agreed. Confidence rules, research budgets, and website scoring remain open or proposed.
+WIP, 29 November 2026. Opportunity scoring and confidence levels are agreed. Headline confidence, research budgets, and website scoring remain open or proposed.
 
 ## A. Establish the outcome and announce the route
 
@@ -47,8 +47,6 @@ Record tasks and conditions. Limited security or accessibility checks do not est
 
 ## E. Operational opportunities and solutions
 
-Use selected patterns to investigate responsibility, repeated data entry, commercial rules, service delivery, and problem resolution. A perspective can reveal several opportunities or none; it does not require its own score.
-
 For each distinct opportunity, explain the affected task, evidence, possible benefit, uncertainty, and next check. Identify useful existing capabilities to preserve. Research documented technology limitations, then check whether company-specific evidence supports them.
 
 Compare current-tool repairs or settings, connections between systems, relevant Odoo capabilities, and custom work where justified. Existing Odoo users may need configuration rather than replacement. Other businesses need verified requirements before an adoption recommendation. Software availability alone does not establish need or fit.
@@ -57,9 +55,13 @@ Compare current-tool repairs or settings, connections between systems, relevant 
 
 ### Opportunity Score
 
-Score each distinct opportunity on supported potential business benefit. Effort, cost, and time affect action priority separately. Show confidence and its reason separately.
+Score each distinct opportunity on supported potential business benefit. Effort, cost, and time affect action priority separately. Show confidence and a short reason separately:
 
-Average the three highest-scoring distinct, supported opportunities. If only one or two are scored, average those; do not pad the set. Show the contributing scores and count, for example `7/10, based on 3 opportunities` from 8, 7, and 6. If none can be scored, report `Not scored` rather than zero.
+- **High:** current evidence supports the problem and likely scale of benefit.
+- **Medium:** the problem is supported; benefit partly depends on unverified assumptions.
+- **Low:** indirect clues leave key assumptions unverified. Keep these ideas as unscored hypotheses.
+
+Average the three highest-scoring distinct, supported opportunities, or fewer if fewer are scored. Show scores and count: 8, 7, and 6 give `7/10, based on 3 opportunities`. Do not pad the set. If none qualify, report `Not scored` rather than zero.
 
 | Score | Potential benefit | Illustrative examples |
 | --- | --- | --- |

@@ -358,3 +358,9 @@ Replaced the obsolete opportunity-method placeholder and updated the README. Tri
 Maksim approved adding the two suggested examples alongside the existing higher-band examples. Added missed billing of completed service work to 7–8 and coordination of customer orders, materials, and production to address widespread stoppages and delays to 9–10. They illustrate benefit scale, not automatic scores or mandatory Odoo adoption. Kept feature details out of the scoring table and trimmed nearby wording to maintain its size.
 
 Research inspiration came from official Odoo capability descriptions, not evidence of a problem at a particular company: https://www.odoo.com/documentation/19.0/applications/services/project/project_management/project_profitability.html and https://www.odoo.com/app/inventory-features . Confidence definitions are the next decision; no new confidence rule is locked yet.
+
+### Locked decision: confidence levels, 2026-11-29
+
+Maksim approved three confidence levels, each with a short reason. High means current evidence supports both the problem and likely scale of benefit. Medium means the problem is supported but benefit partly depends on unverified assumptions. Low means indirect clues leave key assumptions unverified; retain these ideas as unscored hypotheses. Confidence is separate from benefit and implementation priority. How contributing confidence levels determine headline confidence remains open.
+
+Added the definitions to the checklist and updated the README's remaining placeholder. Removed repetitive wording to preserve the document's size budget.
