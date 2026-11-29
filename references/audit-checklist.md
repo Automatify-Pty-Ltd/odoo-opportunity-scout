@@ -4,11 +4,9 @@ WIP, 29 November 2026. Research time and cost limits remain open. Read [config.j
 
 ## A. Establish the outcome and announce the route
 
-Confirm company, website, and desired outcome, reusing supplied context. If a platform, directory, profile, or mismatched URL leaves the target unclear, ask and wait. A confirmed platform business can be audited. For out-of-scope work, explain the boundary and request a supported goal. Then ask for depth using configured limits. Shipped defaults:
+Confirm company, website, and desired outcome, reusing supplied context. If a platform, directory, profile, or mismatched URL leaves the target unclear, ask and wait. A confirmed platform business can be audited. For out-of-scope work, explain the boundary and request a supported goal. Then ask for depth:
 
-- Quick scan: 1–2 questions; up to 5 pages or sources.
-- Focused audit (default): 3–5 questions; up to 10 pages or sources.
-- Broader audit: 6–8 questions; up to 20 pages or sources.
+Offer Quick scan, Focused audit, and Broader audit with their configured question and source limits; apply the configured default if depth is unanswered.
 
 Announce outcome, depth, and whether the default was applied before research. Keep unanswered decisions open. Record Odoo use, non-use, or unknown with dated evidence.
 
@@ -91,4 +89,4 @@ Score = `10 × earned points / (2 × assessed areas)`. Show assessed versus appl
 
 Rank actions using [the recommendation rubric](recommendation-rubric.md). Show people, prerequisites, estimates, and assumptions. Use configured implementation bands.
 
-Apply [the writing rules](report-writing-rules.md) and [report template](../assets/report-template.md). Save `report.md`, `audit.json`, and `evidence/` under the user’s working directory, outside the skill. Preserve earlier runs; announce the new folder and link results. Keep report and JSON consistent. Outreach guidance is excluded. Schema and folder naming remain open.
+Apply [the writing rules](report-writing-rules.md) and [report template](../assets/report-template.md). Save `report.md`, `audit.json`, and `evidence/` under the user’s working directory, outside the skill. Preserve earlier runs; announce the new folder and link results. Keep report and JSON consistent. Outreach guidance is excluded. Use the [capture guide](capture-format.md) for the saved-data contract and run-folder naming.

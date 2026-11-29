@@ -2,9 +2,9 @@
 
 ## Current State
 
-**Last Updated:** 2026-11-29, Australia/Sydney, preparing the first implementation plan
+**Last Updated:** 2026-11-29, Australia/Sydney, first implementation verified with independent trial
 **Session ID:** Not recorded
-**Active Feature:** Odoo Opportunity Scout, first implementation design
+**Active Feature:** Odoo Opportunity Scout, first implementation and trial review complete
 
 ## Status
 
@@ -19,19 +19,18 @@
 - [x] Adapted the gdacogen `.gitignore` for this repository.
 - [x] Created `audit-pattern-questions.md` with reusable perspective, evidence, hypothesis, follow-up, and solution questions.
 - [x] Created `README.md` using Digital Home Auditor as the structural example, with prominent work-in-progress status and placeholders for open decisions.
+- [x] Implemented the entrypoint, schema, six CLIs, config and report utilities, and 13 focused tests.
+- [x] Completed independent first-use trial and local follow-up; fixed identified workflow and report defects.
 
 ### What's In Progress
 
-- [ ] Review `SKILL-PLAN.md` before creating the main skill entrypoint and local helpers.
-  - Details: The core audit behavior is agreed. The new plan covers runtime instructions, capture, calculations, data validation, and a bounded pilot.
-  - Blockers: None. Plan review remains pending.
+The first implementation, local checks, independent public-site trial, and follow-up fixes are complete. WIP status remains while the skill gathers wider usage feedback. No active implementation blocker remains.
 
 ### What's Next
 
-1. Review the first implementation plan.
-2. Define the saved JSON contract and write the concise skill entrypoint.
-3. Implement local capture, validation, and calculation helpers.
-4. Validate synthetic cases, then run a bounded public-site trial and inspect its artifacts.
+1. Review `.local/trials/2026-11-29-first-use/review-summary.md` and the archived report.
+2. Use real engagements to decide whether report detail needs further reduction.
+3. Add limits or capabilities only when actual usage demonstrates the need.
 
 ## Blockers / Risks
 
@@ -441,3 +440,21 @@ Maksim requested specific scripts in the implementation plan and greater use of 
 Expanded `SKILL-PLAN.md` with concrete proposed CLIs: init_audit.py, update_audit.py, calculate_audit.py, render_report.py, validate_audit.py, and verify_skill.py. A shared private support module avoids duplicated config and calculation logic. Use a standard JSON Schema validator for the data contract. Tests exercise actual CLIs in temporary working folders, including corrupt artifacts and cross-directory execution.
 
 The plan now explicitly uses batch updates, compact JSON summaries, programmatic tables and calculations, dependency checks, and source/evidence validation. Browser scripting can extract structured evidence when supported, while all required web-tool failure pauses remain intact. Business judgments and source truth still require agent assessment. These are proposed interfaces and verification duties; no scripts were implemented in this planning revision.
+
+### First implementation and local verification, 2026-11-29
+
+Implemented the planned entrypoint, saved-audit schema, six CLIs, capture guide, and a shared local data module. The only added dependency is a standard JSON Schema validator; capture, calculations, and rendering otherwise use Python's standard library. Created one focused end-to-end test file with synthetic records, following the requested Ponytail approach. No dedicated web-fetching stack was added.
+
+Seven initial CLI tests pass, covering unknown and existing-Odoo workflows, configuration snapshots and repeated runs, rating boundaries, headline averaging and confidence, dependencies and cycles, corrupt references/reports, mandatory pauses and feedback, and source ceilings. `verify_skill.py` also checks metadata, schema, and relative links. The report is rendered from the same data used for calculations and final validation detects stale scores or report edits.
+
+The independent trial subagent has been asked to use the skill from a fresh working folder and report improvements to the skill itself. The user explicitly clarified that feedback should concern the skill, not recommendations for the audited business. Trial feedback is pending; WIP status remains prominent.
+
+### Independent trial, improvements, and final verification, 2026-11-29
+
+The independent subagent completed a fresh Focused public-site trial in about 7½ minutes, without a web-tool failure. It captured four questions, ten sources, ten evidence files, three findings, three hypotheses, three opportunities (one unscored), and three recommendations. It inspected the actual report and evidence, confirmed agreement of scores and priorities, and reported improvements to the skill itself.
+
+Fixed source-accounting guidance, scope replacement while preserving history, minimum-question early-stop explanations, the definition of alternatives, empty prerequisite display, linked evidence and claim references, duplicate source logs, stale documentation, template ownership, grammar, list formatting, and displayed website arithmetic. The independent local follow-up verified the minimum-question correction and all 82 internal links and 13 local targets. No further score or local-link error was found. The report remains detailed; further brevity is an improvement opportunity, not a scoring failure.
+
+Final local verification passes 13 tests plus config, schema, metadata, and relative-link checks. The original best-practices metadata validator also passed. Regression checks include preserving literal template-like website evidence, respecting edited layout headings, refusing missing report blocks, unknown estimates, evidence-path escapes, and stale reports. The archived real trial was recalculated, rendered, and passed final validation with the current scripts. Live tool-failure behavior was not encountered; synthetic tests cover pause and feedback transitions.
+
+Artifacts are archived in ignored `.local/trials/2026-11-29-first-use/`: original feedback, follow-up feedback, summary, before-fix files, latest report, JSON, and evidence. No company screenshots or trial evidence are included in the public commit. Ponytail was requested by Maksim, located at `/Users/maksim/repos/ponytail/skills/ponytail/SKILL.md`, read, and applied in full mode. Local utilities use the standard library apart from the established JSON Schema validator.

@@ -1,6 +1,6 @@
 # First implementation plan
 
-Draft for review, 29 November 2026. Build the agreed audit workflow into a usable skill. Keep the public skill configurable and its instructions close to the original auditor's length.
+Implementation reference, 29 November 2026. Initial scripts and entrypoint are implemented; an independent public-site trial and follow-up review have passed. Build the agreed audit workflow into a usable skill. Keep the public skill configurable and its instructions close to the original auditor's length.
 
 ## Proposed workflow
 
@@ -12,7 +12,7 @@ Draft for review, 29 November 2026. Build the agreed audit workflow into a usabl
 | Calculate | Derive ratings, headline score and confidence, website health, and action priorities. | Config, recommendation rubric, local helper | Unknowns remain unscored; contributors are distinct opportunities. |
 | Deliver | Validate structured results and fill the report from those same results. | Output schema, report template, writing rules | Check evidence links, calculations, scope, and agreement between report and JSON. |
 
-## Files to add
+## Implementation files
 
 - `SKILL.md`: concise routing and workflow, loading references only when needed.
 - `assets/audit.schema.json`: the saved-data contract for intake, effective config, sources and access attempts, findings, hypotheses, opportunities, website checks, recommendations, and derived results.
@@ -21,12 +21,12 @@ Draft for review, 29 November 2026. Build the agreed audit workflow into a usabl
 
 ### Planned scripts and commands
 
-Run commands through the agent's execution tool. Paths below are proposed interfaces, not implemented commands.
+Run these implemented commands through the agent’s execution tool using the prepared Python interpreter.
 
 | Script and example command | Programmatic responsibility |
 | --- | --- |
 | `python3 scripts/init_audit.py <site> --depth focused --date YYYY-MM-DD` | Validate config and overrides; snapshot effective settings; create a unique run folder, initial `audit.json`, report scaffold, and `evidence/`. Print paths and remaining source allowance as compact JSON. |
-| `python3 scripts/update_audit.py <run> --input patch.json` | Apply a batch of records by stable ID, avoiding rewrites of the full audit. Check source allowance and evidence paths, reject duplicate or invalid IDs, and preserve paused status until recorded user feedback permits continuation. Save updates atomically. |
+| `python3 scripts/update_audit.py <run> --input patch.json` (or `--template collection`) | Apply a batch of records by stable ID, avoiding rewrites of the full audit. Generate record scaffolds; preserve scope-change history; check allowance, evidence paths, and IDs; and preserve paused status until recorded user feedback permits continuation. Save updates atomically. |
 | `python3 scripts/calculate_audit.py <run>` | Derive implementation ratings, headline average and confidence, website points and coverage, recommendation priorities, and dependency ordering from recorded inputs and effective config. Keep unsupported values unscored. |
 | `python3 scripts/render_report.py <run>` | Fill the existing Markdown template from validated audit data. Generate tables, calculations, links, and source disclosures; use agent-supplied text for explanations. Reject missing required content and unresolved placeholders. |
 | `python3 scripts/validate_audit.py <run> --stage final` | Check JSON Schema, ID references, supporting evidence files, source limits, config, unknown handling, recalculated results, dependency order, and report agreement. Draft mode permits clearly identified unfinished work. |

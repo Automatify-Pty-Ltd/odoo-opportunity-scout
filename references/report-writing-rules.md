@@ -4,7 +4,7 @@ WIP, 29 November 2026. Read once before presenting findings, recommendations, an
 
 1. **Write for a reader with no prior context.** Explain what the business does, who is affected, and which task is being examined. Define necessary terms where first used. Prefer "staff enter the same order twice" to "system fragmentation". Each sentence must make sense without the chat.
 
-2. **Lead with the result.** Show one overall Opportunity Score, its meaning, confidence, inspected scope, the main reason, and one next action. Reveal supporting opportunities and evidence below. Keep website health separate. Avoid repeating whole explanations across sections.
+2. **Lead with the result.** Show one overall Opportunity Score, its meaning, confidence, inspected scope, the main reason, and one next action. Reveal supporting opportunities and evidence below. Keep website health separate. Avoid repeating whole explanations across sections. Keep narrative fields to one or two sentences where possible, linking to detail already given.
 
 3. **Use evidence instead of adjectives.** Cut "impressive", "outdated", and "poorly managed". Describe the page, element, quote, or measured behavior. Name the source and test conditions. A technology name or visual style alone establishes no operational problem.
 
