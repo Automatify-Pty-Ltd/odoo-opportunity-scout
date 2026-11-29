@@ -346,3 +346,9 @@ Updated the checklist, report-template calculation field, and README. Kept the r
 Maksim approved potential business benefit as the basis for individual opportunity scores. Implementation effort, cost, and time affect action priority separately, not the benefit score. Confidence remains separate. The headline still averages up to three strongest distinct, supported opportunities. Benefit scoring anchors, confidence rules, and the detailed action-priority formula remain open.
 
 Updated the checklist, README, and report's score explanation without adding another rule or document.
+
+### Locked decision: benefit bands with concise examples, 2026-11-29
+
+Maksim approved the proposed bands and requested an example for each. Added one illustrative example per band to the checklist: 1–3 small improvement to a limited task; 4–6 meaningful improvement to recurring work; 7–8 substantial improvement to a core process; 9–10 exceptional benefit across major operations. Examples illustrate scale, not automatic ratings. Actual scoring must use company-specific frequency, people affected, and likely consequences. Unsupported benefit remains Not scored; confidence and implementation priority stay separate.
+
+Replaced the obsolete opportunity-method placeholder and updated the README. Trimmed other checklist wording to maintain the reference document's approximate size. No new reference file or repeated band table was added elsewhere.
