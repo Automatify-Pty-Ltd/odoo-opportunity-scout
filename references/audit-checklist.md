@@ -12,11 +12,13 @@ Identify the company and website. Ask for the desired outcome and audit depth, r
 
 Counts refer to investigation questions. Announce the outcome, depth, and whether the default was applied before research. Other unanswered questions remain open. Record Odoo use, non-use, or unknown with dated evidence.
 
+Use the agent's available search and browser tools; no bundled web-fetching stack is required. If either is unavailable, fails technically, or is blocked, explain the issue and pause. Wait for user feedback before continuing, retrying, switching methods, or skipping.
+
 ## B. Select and bound the investigation
 
 Select from [the pattern questions](../audit-pattern-questions.md) using context, evidence, likely value, and budget. Record question IDs, perspectives, tasks, and selection reasons.
 
-Replace lower-value checks as evidence develops. Stop with sufficient evidence, little value in further research, unavailable access, or exhausted budget. Report important areas deferred and sources inspected against the limit. Count company pages, reviews, documents, and vendor documentation. These are ceilings, not targets; stop earlier with enough evidence. Time and cost limits remain `[placeholder]`.
+Replace lower-value checks as evidence develops. Stop with sufficient evidence, little remaining research value, or exhausted budget. Report deferred areas and sources used against the ceiling; count company pages, reviews, documents, and vendor documentation. Follow the pause rule for access failures. Time and cost limits remain `[placeholder]`.
 
 ## C. Record evidence and uncertainty
 
@@ -29,7 +31,7 @@ Record each observation's source, date, relevant conditions, and screenshots, qu
 | Hypothesis | Give supporting clues, alternative explanations, and a confirming question. |
 | Unknown | Explain missing evidence or access. Do not treat as success, failure, or zero opportunity. |
 
-Unread pages and hidden account features remain unknown. Public appearance does not establish internal processes, missing IT support, or current software connections. A review is a reported experience, not proof of a company-wide failure. Do not submit forms, place orders, change records, or inspect private systems without authorisation.
+Unread pages and hidden features remain unknown. Public appearance does not establish internal processes or absent IT support. Reviews report experiences, not company-wide facts. Forms, orders, changes, and private access require authorisation.
 
 ## D. Website checks
 
@@ -89,4 +91,4 @@ Score = `10 × earned points / (2 × assessed areas)`. Show assessed versus appl
 
 Rank concrete actions linked to findings or explicitly conditional hypotheses. Explain likely benefit, effort, cost, time, people, prerequisites, and estimate assumptions. Explain ranking ties and dependencies. Detailed ranking rules remain `[placeholder]`. Surface urgent findings regardless of the headline score.
 
-Apply [the writing rules](report-writing-rules.md) and [report template](../assets/report-template.md). Save `report.md`, `audit.json`, and `evidence/` in a new run folder under the user’s working directory, outside the skill. Keep IDs and results consistent across report and JSON. Announce the folder, preserve earlier runs, and link results at completion. Outreach guidance is excluded. Schema, folder naming, and runtime tools remain open.
+Apply [the writing rules](report-writing-rules.md) and [report template](../assets/report-template.md). Save `report.md`, `audit.json`, and `evidence/` under the user’s working directory, outside the skill. Preserve earlier runs; announce the new folder and link results. Keep report and JSON consistent. Outreach guidance is excluded. Schema and folder naming remain open.

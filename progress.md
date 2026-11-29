@@ -392,3 +392,9 @@ Updated the checklist, README, and report's saved-location field. No audit files
 Maksim selected report + evidence + JSON. Each audit will save `report.md`, `audit.json`, and supporting files in `evidence/`. JSON supports comparing companies and later workflows; outreach guidance remains excluded. Findings, opportunities, sources, scores, confidence, and scope must use consistent IDs and results across report and JSON. Exact schema and run-folder naming remain to be designed. No runtime capture was implemented by this documentation update.
 
 Updated the checklist, README, and report's structured-data link. The next design choice is whether web research uses tools already available to the agent or dedicated bundled page-fetching tools.
+
+### Locked decision: available web tools and mandatory pause on failure, 2026-11-29
+
+Maksim selected the agent's available search and browser tools rather than a bundled web-fetching stack. He explicitly requires always flagging unavailable tools, technical issues, or blocks, then pausing and waiting for user feedback before proceeding. Do not silently retry, switch methods, skip the affected work, or continue the audit without that feedback. Explain the actual failure and affected work. This user-directed pause replaces automatic fallback or skip behavior; it does not concern ordinary local document editing.
+
+Recorded the rule in the checklist and README, including setup guidance. No web research was attempted during this documentation update. Local helpers for capture or score calculations are a separate implementation choice.
