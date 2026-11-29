@@ -14,16 +14,36 @@ Draft for review, 29 November 2026. Build the agreed audit workflow into a usabl
 
 ## Files to add
 
-- `SKILL.md`: concise entrypoint with positive and negative triggers, numbered workflow, and instructions to load supporting references only when needed.
-- `assets/audit.schema.json`: the saved-data contract covering company context, intake, effective config, selected questions, sources and access attempts, findings, hypotheses, opportunities, website checks, recommendations, and derived scores.
-- `references/capture-format.md`: short field definitions and an example for producing `audit.json`.
-- Small local helpers for creating collision-safe run folders, validating config and audit data, and calculating results. Use the standard library where practical. Helpers do not fetch websites or make business judgments.
-- Focused tests for those helpers.
+- `SKILL.md`: concise routing and workflow, loading references only when needed.
+- `assets/audit.schema.json`: the saved-data contract for intake, effective config, sources and access attempts, findings, hypotheses, opportunities, website checks, recommendations, and derived results.
+- `references/capture-format.md`: short field definitions and a minimal example.
+- `requirements.txt`: the JSON Schema validator dependency. Use Python's standard library for other local operations.
 
-Use `./odoo-opportunity-audits/<company>-<date>/` as the proposed output location, with a suffix for repeated runs. Save `report.md`, `audit.json`, and `evidence/`; preserve partial work when paused. Keep the installed skill unchanged during an audit.
+### Planned scripts and commands
+
+Run commands through the agent's execution tool. Paths below are proposed interfaces, not implemented commands.
+
+| Script and example command | Programmatic responsibility |
+| --- | --- |
+| `python3 scripts/init_audit.py <site> --depth focused --date YYYY-MM-DD` | Validate config and overrides; snapshot effective settings; create a unique run folder, initial `audit.json`, report scaffold, and `evidence/`. Print paths and remaining source allowance as compact JSON. |
+| `python3 scripts/update_audit.py <run> --input patch.json` | Apply a batch of records by stable ID, avoiding rewrites of the full audit. Check source allowance and evidence paths, reject duplicate or invalid IDs, and preserve paused status until recorded user feedback permits continuation. Save updates atomically. |
+| `python3 scripts/calculate_audit.py <run>` | Derive implementation ratings, headline average and confidence, website points and coverage, recommendation priorities, and dependency ordering from recorded inputs and effective config. Keep unsupported values unscored. |
+| `python3 scripts/render_report.py <run>` | Fill the existing Markdown template from validated audit data. Generate tables, calculations, links, and source disclosures; use agent-supplied text for explanations. Reject missing required content and unresolved placeholders. |
+| `python3 scripts/validate_audit.py <run> --stage final` | Check JSON Schema, ID references, supporting evidence files, source limits, config, unknown handling, recalculated results, dependency order, and report agreement. Draft mode permits clearly identified unfinished work. |
+| `python3 scripts/verify_skill.py` | Run config and schema checks, metadata and relative-link checks, and the test suite. Print concise pass/fail diagnostics with nonzero exit status on failure. No network requests. |
+
+Use `scripts/_audit_common.py` only for shared config loading, data checks, calculations, and atomic file operations. This prevents validators from implementing a second scoring formula. Use an established JSON Schema validator rather than writing one.
+
+Use `./odoo-opportunity-audits/<company>-<date>/`, suffixed for repeated runs. Never overwrite an earlier run. Preserve partial work when paused and keep the installed skill unchanged.
+
+## How the agent uses code
+
+Batch independent local reads and checks through the execution tool. Update captured data in batches and read compact summaries instead of repeatedly loading entire artifacts. Use available browser scripting for structured page extraction and measurements where supported. Available search and browser tools remain responsible for web access; their failures still require immediate disclosure and a pause.
+
+The agent supplies observations, hypotheses, benefit judgments, and explanations. Scripts calculate and check the recorded data; they cannot establish whether a business claim is true. Do not treat a passing validator as verification of the underlying evidence.
 
 ## Verification
 
-Check metadata using the supplied best-practices validator. Test configuration overrides, rating boundaries, unknown values, top-opportunity averaging, confidence, website coverage, priority calculations, dependencies, and repeated-run preservation. Validate synthetic cases for an existing Odoo user and a business whose systems are unknown. Review ambiguous-target and blocked-tool behavior. Then run one bounded public-site trial and inspect the saved artifacts.
+Use `tests/test_cli.py` with temporary working folders and small synthetic fixtures for an existing Odoo user, unknown systems, and a paused audit. Exercise overrides, all rating boundaries, unsupported scores, duplicate opportunities, coverage, priorities, dependency cycles, source limits, repeated runs, and running outside the skill directory. Deliberately corrupt IDs, scores, evidence paths, and rendered output to prove validation catches errors. Test recorded failure and user-feedback transitions; review actual browser-stop behavior during a bounded public-site trial. Reuse the original scaffold design and best-practices metadata checks after inspecting them; do not copy its web-fetching stack.
 
 Update README setup instructions only after the documented commands work. Keep WIP status until meaningful validation passes. Research time and monetary ceilings remain optional future settings; the first version uses the approved question and source limits.

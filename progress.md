@@ -433,3 +433,11 @@ Verification: parsed the saved JSON and checked configured defaults, depth range
 Maksim asked to continue after approving configuration. Read the plan and skill templates in `/Users/maksim/repos/skills-best-practices/skill/assets/`. Created a concise `SKILL-PLAN.md` adapting their workflow, selective loading, explicit checkpoints, JSON artifacts, and validation guidance without reproducing the large technique catalogue.
 
 The plan proposes a lean SKILL.md, saved-audit schema and short field reference, local capture/validation/calculation helpers, and focused verification. Web research stays with the agent's tools. Proposed run-folder naming is `./odoo-opportunity-audits/<company>-<date>/`, with a suffix for repeated runs. That naming, exact data schema, helper interfaces, and main skill remain design work; no runnable entrypoint or helper was added in this step. Updated the top of this log to reflect decisions already made rather than stale initial-discovery questions.
+
+### Explicit scripts and programmatic verification plan, 2026-11-29
+
+Maksim requested specific scripts in the implementation plan and greater use of code mode and programmatic utilities to reduce agent tokens and make checks reliable. Inspected the original auditor's scripts, including `init_capture.py`. Its scaffolding is reusable inspiration; business scoring and report rendering need dedicated utilities in the new skill. No tests directory exists in the original repository.
+
+Expanded `SKILL-PLAN.md` with concrete proposed CLIs: init_audit.py, update_audit.py, calculate_audit.py, render_report.py, validate_audit.py, and verify_skill.py. A shared private support module avoids duplicated config and calculation logic. Use a standard JSON Schema validator for the data contract. Tests exercise actual CLIs in temporary working folders, including corrupt artifacts and cross-directory execution.
+
+The plan now explicitly uses batch updates, compact JSON summaries, programmatic tables and calculations, dependency checks, and source/evidence validation. Browser scripting can extract structured evidence when supported, while all required web-tool failure pauses remain intact. Business judgments and source truth still require agent assessment. These are proposed interfaces and verification duties; no scripts were implemented in this planning revision.
