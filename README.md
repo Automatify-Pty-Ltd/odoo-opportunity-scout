@@ -1,0 +1,93 @@
+# Odoo Opportunity Scout
+
+> **Work in progress as of 29 November 2026.**
+>
+> This skill is being designed and is not yet implemented or installable. The repository currently contains discovery notes, a reusable audit question table, and example evidence. Audit execution, scoring, and packaging are still being designed.
+>
+> `[placeholder]` marks missing information or a decision that is not yet locked.
+
+Odoo Opportunity Scout is being designed as an agent skill, a reusable set of instructions for an AI assistant. The assistant would inspect a company website and public information, identify website problems, investigate possible operational gaps, and recommend improvements. Odoo is business software for managing sales, stock, accounts, and other daily work.
+
+The skill is intended for both groups:
+
+- **Businesses already using Odoo:** identify gaps, unused capabilities, configuration problems, or opportunities to connect systems and improve daily work.
+- **Businesses using other tools:** investigate current processes and assess whether Odoo, a connection between existing tools, or a smaller change could help.
+
+The approach builds on Digital Home Auditor's use of evidence, separate findings, scores, and ranked recommendations. A visible website fault can start an investigation. It does not establish that internal processes are failing or that the company lacks IT support.
+
+The resulting audit is intended to inform Automatify's outreach and marketing. Writing outreach guidance or messages is outside the skill's scope.
+
+## How it works
+
+The proposed workflow is:
+
+1. **Establish context.** Identify the company, its website, the audit goal, and what is known about its current systems. Odoo use remains unknown until supported by evidence. `[placeholder]` Required inputs, intake questions, and audit modes.
+2. **Gather evidence.** Follow relevant website journeys and examine public sources such as company documents, reviews, job advertisements, and software case studies. Record source dates, screenshots, reproduction conditions, and gaps in access. `[placeholder]` Research tools, page limits, time budget, and what to do when a page cannot be read.
+3. **Investigate patterns.** Use the [audit question table](audit-pattern-questions.md) to choose relevant checks. State which perspectives were explored. Use the combined evidence to form hypotheses, meaning possible explanations to verify, and identify follow-up questions. Research known limitations of detected technologies and check whether company-specific evidence supports them.
+4. **Score separately.** Assess website health separately from operational improvement opportunities. Distinguish confirmed issues, reported problems, hypotheses, and unknowns. `[placeholder]` Score ranges, criteria, weights, display of evidence strength, and handling of incomplete evidence.
+5. **Rank improvements.** Connect each recommendation to its supporting findings. Compare relevant Odoo solutions with improvements to existing tools. Consider expected benefit, effort, cost, time, people required, and dependencies. `[placeholder]` Ranking formula, recommendation count, and estimation rules.
+6. **Deliver the audit.** Present evidence, findings, open questions, separate scores, and tailored recommendations in plain language. `[placeholder]` Report audience, format, storage location, and whether and how audit files are saved.
+
+## Example
+
+Illustrative interaction only. The skill cannot yet run this audit.
+
+> **You:** Audit https://example.com. Look for website issues and possible operational improvements. We do not know whether the business uses Odoo.
+>
+> **Scout:** A product promotion opens an empty category. That is an observed website issue. Separate forms request overlapping details, which suggests checking whether information is entered twice. It does not establish that the systems are disconnected.
+>
+> **Scout:** Next, verify how those records are updated and compare suitable fixes. Website health score: `[placeholder]`. Operational opportunity score: `[placeholder]`. Ranked recommendations: `[placeholder]`.
+
+`[placeholder]` A completed audit example produced by the implemented skill.
+
+## Skill folder
+
+Current project files:
+
+```text
+odoo-opportunity-scout/
+├── README.md                    # purpose, planned workflow, and project status
+├── audit-pattern-questions.md   # reusable audit and follow-up questions
+├── progress.md                  # decisions, open questions, and research notes
+├── .gitignore                   # local files, secrets, dependencies, and caches
+└── .local/                      # local files excluded from Git
+```
+
+`[placeholder]` Final skill instructions, scripts, reference files, templates, and package structure. A `SKILL.md` implementation does not exist yet.
+
+## Output
+
+The intended audit contains:
+
+- Company context, known systems, and sources inspected.
+- Perspectives explored and specific website findings, with supporting evidence.
+- Possible operational gaps, alternative explanations, and questions that could confirm or reject them.
+- Separate website health and operational opportunity scores, with the strength of supporting evidence and unknowns.
+- Ranked improvements, relevant Odoo options, implementation requirements, and estimated effort.
+
+`[placeholder]` Final report template, filenames, formats for saving findings and sources, how long evidence is kept, and reports for Automatify or the audited company.
+
+## Setup
+
+`[placeholder]` Supported agent tools, installation instructions, dependencies, browser requirements, and any optional services.
+
+There is no installation command yet. For discovery, start with [audit-pattern-questions.md](audit-pattern-questions.md) and [progress.md](progress.md).
+
+## Scope
+
+The confirmed direction covers website findings, research into possible operational gaps, and recommendations relevant to existing or potential Odoo users. The question table includes customer journeys, product information, navigation, mobile usability, technology choices, system connections, public feedback, and business changes.
+
+Website findings remain relevant even when they have no clear Odoo connection. Technology names, older page designs, and features hidden behind login are clues to investigate. They do not establish a poor system by themselves.
+
+Outreach guidance and message drafting are out of scope. Implementing fixes or changing a company's systems is not authorised by an audit request.
+
+`[placeholder]` Final depth and boundaries for security, performance, accessibility, code inspection, and assessment of internal systems.
+
+## Docs
+
+- [Audit patterns and follow-up questions](audit-pattern-questions.md): 32 reusable investigation recipes, evidence sources, hypotheses, and solution questions.
+- [Progress log](progress.md): confirmed decisions, open questions, and exploratory research.
+- Local exploration screenshots are stored in `.local/evidence/` and excluded from Git.
+- `[placeholder]` Usage guide, scoring rubric, recommendation rubric, and report-writing rules.
+
+License: `[placeholder]`.

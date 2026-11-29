@@ -1,0 +1,262 @@
+# Session Progress Log
+
+## Current State
+
+**Last Updated:** 2026-11-29, Australia/Sydney, preparing the public GitHub repository
+**Session ID:** Not recorded
+**Active Feature:** Odoo Opportunity Scout, initial discovery
+
+## Status
+
+### What's Done
+
+- [x] Confirmed the intended purpose with Maksim.
+- [x] Chosen the skill and repository name: `odoo-opportunity-scout`.
+- [x] Reviewed the existing Digital Home Auditor README and skill instructions.
+- [x] Reviewed the Upwork outreach trial brief, playbook, research prompt, and qualification design.
+- [x] Read the requested brainstorming skill and progress template.
+- [x] Started this progress log from the requested template.
+- [x] Adapted the gdacogen `.gitignore` for this repository.
+- [x] Created `audit-pattern-questions.md` with reusable perspective, evidence, hypothesis, follow-up, and solution questions.
+- [x] Created `README.md` using Digital Home Auditor as the structural example, with prominent work-in-progress status and placeholders for open decisions.
+
+### What's In Progress
+
+- [ ] Define the first useful output and how Automatify will use it.
+  - Details: Develop an audit brief with evidence, hypotheses, scores, and ranked improvements. Outreach guidance is excluded. Audience and sharing format remain open.
+  - Blockers: None. Awaiting the next discovery answer.
+- [ ] Explore the new skill together, one question at a time.
+  - Details: Scope, evidence sources, hypotheses, scoring, recommendations, and validation remain open.
+
+### What's Next
+
+1. Agree the first set of patterns and what each pattern tells the skill to check.
+2. Agree the first target businesses and the depth of research per company.
+3. Compare two or three approaches before selecting the skill design.
+4. Define scoring, evidence requirements, and how to handle missing or conflicting information.
+5. Agree example companies and what a useful result would contain before implementation.
+
+## Blockers / Risks
+
+- [ ] Website faults may justify further research, but do not establish internal operational problems or poor provider performance.
+- [ ] Public sources may not reveal current Odoo usage, hosting, version, provider, or internal workflows. Keep these unknown unless supported.
+- [ ] A numerical score could hide weak evidence. The meaning of the score and its relationship to confidence remain undecided.
+- [ ] Technical audit depth, research time, and available tools remain undecided.
+
+## Decisions Made
+
+- **Name:** Odoo Opportunity Scout, repository `odoo-opportunity-scout`.
+  - Context: Maksim selected this name from three alternatives.
+  - Alternatives considered: Business Systems Scout and Business Improvement Auditor.
+- **Separate skill and repository:** Develop the idea independently of Digital Home Auditor.
+  - Context: Reuse its evidence-first approach, scoring, and ranked recommendations where appropriate.
+  - The existing skill covers website conversion and explicitly excludes security, performance, and technical audits. The new skill's scope needs its own design.
+- **Two business groups:** Support existing Odoo users and businesses that do not use Odoo.
+  - Existing users: Investigate possible gaps, issues, and improvements in their current setup and operations.
+  - Other businesses: Investigate possible operational improvements and whether Odoo could help.
+- **Scope boundary:** Outreach guidance and message drafting are out of scope. The skill produces an audit and recommendations, following an approach similar to Digital Home Auditor.
+- **Separate scores:** Score website health separately from operational opportunities, as confirmed by Maksim. Include website findings even when they have no clear Odoo connection.
+  - Scoring formulas, weights, confidence reporting, and treatment of unknowns remain undecided.
+- **Pattern library:** Enumerate common patterns and ideas that guide checks of websites, systems, and public company information.
+  - For each pattern, identify relevant Odoo solutions, rank them, and explain which evidenced issues or possible gaps each could address.
+  - Separate observed issues from hypotheses about operations. Record what would confirm or contradict each hypothesis.
+- **Intended use:** Inform Automatify outreach and marketing with company-specific findings and recommendations.
+  - Desired reasoning: Public evidence supports hypotheses about gaps, followed by scoring and tailored recommendations.
+  - Website issues are one possible starting point. Research also uses other public information.
+- **Response structure:** List the perspectives explored or considered when presenting findings and ideas. Distinguish direct observations from hypotheses and checks still to perform.
+- **Write for a reader with no prior context:** Make every response understandable without reading earlier messages. Introduce the business and relevant process before discussing findings. Explain necessary terms when first used, including who does what and why.
+  - Example: A wholesale credit application is a retailer request to receive goods and pay later, subject to the supplier approval. Explain this before discussing the form or possible improvements.
+  - Use concrete descriptions rather than labels that require interpretation. Retain the context needed for clarity when shortening responses.
+- **Discovery process:** Work collaboratively, ask one question at a time, and move from high-impact choices to details.
+  - Research available context proactively. Offer alternatives and a recommendation when asking for a choice.
+  - Keep responses concise. Report unavailable referenced resources or major tool problems promptly.
+- **Progress capture:** Maintain this file using `/Users/maksim/repos/gdacogen/.agents/templates/progress.md` as the starting structure.
+- **Git ignore rules:** Use `/Users/maksim/repos/gdacogen/.gitignore` as the baseline.
+  - Keep common rules for operating-system files, secrets, dependencies, caches, logs, and local agent state.
+  - Omit gdacogen-specific screenshots and diagram output paths. Keep `.env.example` eligible for tracking.
+
+## Files Modified This Session
+
+- `progress.md`: Discovery context, confirmed decisions, risks, next questions, and exploratory NF findings.
+- `audit-pattern-questions.md`: Reusable audit question table and finding record questions.
+- `README.md`: Project overview, proposed workflow, confirmed scope, current files, and placeholders.
+- `.gitignore`: Shared ignore rules adapted from gdacogen.
+- `.local/evidence/nf-2026-11-29/homepage-overlap-1250.png`: Browser reproduction of the introduction-section overlap.
+- `.local/evidence/nf-2026-11-29/product-CNT004.png`: Screenshot of the inspected public product-details page.
+
+## Evidence of Completion
+
+- [x] Read the source progress template and preserved its top-level section structure.
+- [x] Confirmed the referenced brainstorming skill and Upwork project files are available.
+- [x] Verified the repository is on `main` and contains `progress.md` and `.gitignore`.
+- [x] Used `git check-ignore --no-index` to confirm that secrets, local agent state, dependencies, and Python bytecode are ignored.
+- [x] Confirmed that `.env.example`, `progress.md`, and `.gitignore` remain eligible for tracking.
+- No skill code or audit has been implemented. Automated tests do not apply to this initial documentation setup.
+
+## Notes for Next Session
+
+### Original motivation
+
+Maksim described a website issue in a message posted to the Automatify Slack channel. He reported overlapping text and an image on smaller screens at https://nf.com.au/.
+
+Initially user-reported. Maksim later supplied a screenshot identifying the company introduction section. The overlap was then independently reproduced at a 1,250-pixel viewport. See the technology and product-page inspection notes below.
+
+His proposed chain of reasoning is that visible website issues can motivate research into other website and operational gaps. Multiple issues might suggest limited IT support or maintenance. These are hypotheses to investigate, not established facts about this company.
+
+The intended outreach would share useful findings and explore whether the company wants help or a further audit. No offer, message, or outreach action has been approved as part of this discovery session.
+
+### Context from the Upwork project
+
+The supplied brief describes a paid trial to review 37 Australian companies with evidence of Odoo use and arrange founder conversations. It prioritises small businesses and NSW, while allowing other suitable Australian businesses.
+
+Its playbook favours a specific, manageable job, including work alongside an existing provider. It says to separate facts from assumptions and avoid assuming provider dissatisfaction.
+
+A useful existing structure is: source and date -> observed fact -> possible need -> suitable offer -> buyer -> unknowns.
+
+These are requirements of that trial and useful context for this skill. They do not yet restrict the new skill's geography, business size, or industries. The separate qualification design is marked as a draft, not a deployed capability.
+
+### Sources reviewed
+
+- `/Users/maksim/repos/digital-home-auditor/README.md`
+- `/Users/maksim/repos/digital-home-auditor/SKILL.md`
+- `/Users/maksim/repos/automatify-marketing/projects/2026-11-upwork-outreach-trial/README.md`
+- `/Users/maksim/repos/automatify-marketing/projects/2026-11-upwork-outreach-trial/2026-11-upwork-trial-task-description.md`
+- `/Users/maksim/repos/automatify-marketing/projects/2026-11-upwork-outreach-trial/2026-11-odoo-outreach-playbook.md`
+- `/Users/maksim/repos/automatify-marketing/projects/2026-11-upwork-outreach-trial/QUALIFICATION_DESIGN.md`
+- `/Users/maksim/repos/automatify-marketing/projects/2026-11-upwork-outreach-trial/leads/RESEARCH_PROMPT.md`
+- `/Users/maksim/repos/pi-agent-config/skills/brainstorming/SKILL.md`
+- `/Users/maksim/repos/gdacogen/.agents/templates/progress.md`
+- `/Users/maksim/repos/gdacogen/.gitignore`
+
+### Next discovery question
+
+Who should the first version's main output serve?
+
+1. An internal audit brief containing evidence, hypotheses, scores, and ranked improvements.
+2. An audit that can be shared directly with the prospect.
+3. Both an internal brief and a separate prospect-facing summary.
+
+The internal brief direction makes sense to Maksim, with outreach guidance explicitly excluded. Sharing format, scoring, research budget, and technical implementation remain open.
+
+### Exploratory NF research, 2026-11-29
+
+Purpose: Find real examples to inform the pattern library. This was public-page exploration, not a completed audit or an assessment of internal systems.
+
+Tool: Ego Browser. Its first launch failed in the sandbox. A retry with desktop access succeeded. The research task space and its tabs were closed after exploration. No accounts were created and no forms were submitted.
+
+Observed facts and sources:
+
+- Homepage: https://nf.com.au/. Describes wholesale sales to retailers, over 2,000 product lines, seasonal collections, and trade-fair participation. Links to an existing online shop and retailer registration. These are company statements, not independently verified operational measurements.
+- Terms: https://nf.com.au/wholesale-terms-and-conditions-australia/. Describes first orders on a proforma basis, subsequent account orders subject to credit application, approximate dispatch of four working days, and a seven-day claims notification period. The page describes the credit application as downloadable.
+- Linked credit application: https://nicholasagency.snapforms.com.au/form/credit-application. Requires online completion and electronic signatures and rejects PDF submissions. The public instructions differ from the terms page's description. The application gathers business, buying, accounts, reference, and delivery information.
+- New shop registration: https://shop.nf.net.au/WebSignup.asp?Mode=New. Separately asks for company name, ABN, delivery address, buyer contact, and email. Includes an option to request a sales-team appointment. Some requested business details also appear in the credit application. This does not establish repeated manual entry by staff or prove the forms are unconnected.
+- Fee wording: The terms page says below-minimum orders may attract a handling fee. Shop registration describes an automatic fee. Different wording is observed. Whether customer categories or other conditions explain it remains unknown.
+- Sales agents: https://nf.com.au/wholesale-homewares-sales-agents-australia/. Lists sales-agent coverage across Australian regions. This supports investigating how enquiries, appointments, and orders are assigned, not claiming that assignments fail.
+- Both https://shop.nf.net.au/WebLogin.asp and the footer's https://scanxpress.com.au/nfshop/WebLogin.asp loaded an NF-branded login and catalogue navigation. Multiple domains alone do not establish a broken login, separate databases, or disconnected systems.
+- In the first exploration, homepage screenshots were inspected at widths of 390, 768, and 1024 CSS pixels. The exact reported text-image overlap was not reliably reproduced. One 768-pixel capture lacked imagery during resizing and was not treated as a persistent fault. No performance or security conclusion was reached.
+- A limited public search did not establish current Odoo use. ERP, hosting, provider responsibilities, integrations, and internal workflows remain unknown.
+
+Ideas to discuss, not agreed design decisions:
+
+1. Investigate both visible defects and business activities that suggest possible improvements. Mark these as different kinds of findings.
+2. Compare public instructions with the actual linked process. Conflicting instructions can be verified without access to internal systems.
+3. Follow a customer's journey across enquiry, registration, credit approval, ordering, dispatch, and claims. Look for unclear status, repeated fields, and ownership changes.
+4. Use public service commitments to identify operational checks. A dispatch timeframe suggests questions about order status and stock allocation, not an assertion of delays.
+5. Use a large or seasonal catalogue to investigate product-data and price maintenance across the website, shop, and agents.
+6. Use agent coverage, appointment requests, and trade fairs to investigate enquiry assignment and follow-up.
+7. Record working capabilities and plausible alternative explanations. Avoid recommending features that already exist.
+8. Distinguish standard Odoo configuration, an additional standard app, integration with current tools, and custom work. Rank against the verified requirement and include dependencies.
+9. Keep evidence confidence, possible business impact, and priority for further investigation separate. Limited public visibility is not evidence of poor internal operations.
+10. Group findings that may share one cause so scoring does not count the same possible gap repeatedly.
+11. For each hypothesis, record a confirming check and a result that would rule it out. Existing automated integration could rule out a duplicate-entry hypothesis.
+12. Consider additional public sources: job advertisements, customer reviews, partner case studies, announcements, public help documents, and technical metadata. Treat each source according to what it can actually establish.
+
+Official Odoo documentation consulted for candidate solutions:
+
+- https://www.odoo.com/documentation/19.0/applications/websites/ecommerce/checkout.html
+- https://www.odoo.com/documentation/19.0/applications/websites/website/web_design/building_blocks/forms.html
+- https://www.odoo.com/documentation/19.0/applications/services/helpdesk/overview/receiving_tickets.html
+- https://www.odoo.com/documentation/19.0/applications/sales/crm/pipeline/manage_sales_teams.html
+- https://www.odoo.com/documentation/19.0/applications/sales/crm/track_leads/unattended_leads_report.html
+- https://www.odoo.com/documentation/19.0/applications/finance/accounting/customer_invoices/payment_terms.html
+
+These identify capabilities worth evaluating. They do not establish NF's requirements, product fit, subscription eligibility, or implementation cost. No company score or solution ranking has been calculated.
+
+### NF website technology and product-page inspection, 2026-11-29
+
+Trigger: Maksim supplied a screenshot showing the company introduction image extending behind the text. He also pointed out separate ASP product pages with minimal information and an older shopping interface. He wants the skill to examine how the website is built, alongside how customers use it.
+
+Perspectives explored:
+
+1. Technology and separate systems. The main website declares WordPress and Divi in its generator tags, supported by WordPress and Divi asset paths. Divi is a visual page builder used to arrange website content. Public asset paths also identify Divi Responsive Helper, Supreme Modules for Divi, and Smart Slider. These are observed technology markers, not a security or version-support assessment. The separate shop uses ASP page URLs and JavaScript form submissions for category navigation. The filename extension alone does not establish its exact server software, programming language, database, maintenance status, or security. Snapforms hosts the separate application for customers requesting permission to pay later.
+2. Layout behaviour. Reproduced the supplied overlap in the company introduction section at a viewport width of 1,250 pixels. The visible image was 600 pixels wide, its column was about 459 pixels wide, and the text began about 528 pixels from the row's left edge. The image extended about 72 pixels into the text area. This is a confirmed website issue. It suggests checking the image or slider's sizing within its column. It does not justify replacing the business's operational software.
+3. Product information and browsing. Followed the catalogue's own navigation through Homewares - Ceramic Decor and Contemporary Ceramic. Opened product CNT004, Nuvia Vase 20*35cm. Clicking it invokes a separate product window requested at 640 by 640 pixels. The public detail page contains a product code, short description, range, one 450-by-450-pixel product image, and Close, Prev, and Next controls. The single inspected public product page had no extended specification or image gallery. Do not generalise this result to every product or to authenticated ordering.
+4. Phone usability. The inspected product page has no viewport meta tag. With a 390-pixel mobile screen emulated, the browser used a 980-pixel layout scaled to about 40 percent. This indicates a desktop-style page being shrunk rather than a layout adapted to a phone. The product page uses an HTML table for its detail layout.
+5. Website-to-shop navigation. A homepage ceramic promotion links to https://shop.nf.net.au/WebCatalogue.asp?RangeID1=1-354 . This loaded an empty range view with no product links. The current catalogue's ceramic category uses 1-441, and its Contemporary Ceramic subcategory uses 2-493. The corresponding URL https://shop.nf.net.au/WebCatalogue.asp?RangeID1=1-441&RangeID2=2-493 loaded nine product entries. The two URLs were compared in the same browser session. The exact history behind the outdated or mismatched reference remains unknown.
+6. Operational requirements and cost of change. These observations justify investigating product-data quality, mobile ordering, and the maintenance of links between the main site and shop. They do not establish manual re-entry, a missing IT team, poor provider performance, lost sales, or a need for ERP replacement. Prices and ordering controls may be restricted to approved wholesale customers. They were not assessed while signed in.
+
+Product source:
+https://shop.nf.net.au/WebProductDetails.asp?ItemID=1&TotalItems=9&ProductID=CNT004
+
+Candidate pattern for discussion:
+A marketing website sends customers to a separate catalogue whose product presentation, phone layout, or category links create observable obstacles to browsing and ordering.
+
+Candidate checks:
+
+- Inventory the technologies used by each public part of the customer journey. Distinguish observed markers from inferred implementation details.
+- Follow selected product and campaign links all the way to actual products. A page returning successfully is not enough if it has no relevant products.
+- Inspect representative product pages for images, descriptions, dimensions, packaging quantities, availability information, and ordering guidance. Judge what is needed for that business's buyers.
+- Test the affected sections below the top of the homepage, including intermediate screen widths. Preserve a screenshot and reproduction conditions.
+- Check whether product details open in separate windows and whether the resulting pages work on phones.
+- Record what guests can see separately from what requires an approved customer account.
+- Investigate how product and category changes are kept consistent between the main website, shop, and internal systems. Public appearance alone cannot establish those connections.
+
+Potential remedies to compare, not an approved ranking:
+
+1. Correct the homepage layout and product-category links within the existing website.
+2. Improve product information and phone usability in the current catalogue, if its capabilities and maintenance arrangements allow it.
+3. Assess Odoo eCommerce as a replacement or connected sales channel when verified buying and operational requirements justify the change. Check product data, customer-specific terms, existing systems, integration effort, and ongoing support before ranking it.
+
+The inspection used public pages only. No forms, customer accounts, or orders were created. Browser task space 19 and its tabs were closed after research. Two screenshots were saved in `.local/evidence/nf-2026-11-29/`.
+
+### Reusable audit question table, 2026-11-29
+
+Maksim requested that the previously discussed perspectives become a separate Markdown table without details tied to the example company. The table must contain actual questions, evidence checks, hypotheses, and follow-up questions. Technology identification must lead to research into relevant documented limitations and company-specific evidence, not assumptions that a platform is poor.
+
+Created `audit-pattern-questions.md`. It brings together the original business and customer perspectives, the later technology and shopping checks, and areas previously considered but not yet investigated. WordPress and Divi appear as conditional examples because Maksim explicitly asked for that line of investigation.
+
+The document remains a discovery draft. The questions do not establish findings, approved scope for every audit, scoring weights, or a final Odoo solution ranking. The existing company-specific evidence remains in this progress log and the evidence folder.
+
+Validation: Read the saved question table, confirmed 32 consistently structured audit rows, and checked that every research cell ends with a question. Checked for the example company's domain, name, product code, category identifier, and measured dimensions. None is present in the reusable document. Added short explanations of WordPress, themes, plugins, Divi, integrations, configuration, and hosting for readers without prior technical context.
+
+### Audit question table revisions from inline feedback, 2026-11-29
+
+Maksim requested keeping all 32 rows while making narrow patterns reusable and strengthening the questions that follow from accumulated evidence.
+
+- Q03 now covers requests, approvals, assignments, status changes, and handoffs across business processes. It no longer assumes a request to buy goods and pay later.
+- Q04 now asks whether the evidence and context already gathered indicate repeated entry, inconsistent records, missing connections, or updates not transferring between systems.
+- Added a separate evidence-location question to every row. Locations include company pages, actual customer journeys, public documents, relevant job advertisements, vendor documentation, and appropriate review platforms.
+- Q15 and Q16 explicitly include Google Maps reviews and other relevant public reports for delivery and support. The questions also check dates, recurrence, business identity, alternative explanations, and company replies.
+- Q17 now connects detected technologies with documented limitations and commonly reported problems, then asks which company-specific evidence supports or contradicts each possibility.
+- Preserved the existing question content for the approved rows Q08 through Q14 and Q27. Their new evidence-location questions supplement those rows.
+- Added a finding-record question asking what further investigations become useful given all evidence and context gathered so far.
+
+Ongoing authoring rule: Write reusable investigation recipes rather than elevating a narrow example into a general audit requirement. Use the business context to determine which questions apply. Named technologies can guide conditional research into their known limitations, but company-specific evidence is needed to establish an actual issue.
+
+### Draft README, 2026-11-29
+
+Maksim requested a README using Digital Home Auditor's README as the example. He explicitly requested `[placeholder]` wherever information is insufficient or a decision is not locked, and a prominent statement that the skill is work in progress as of today.
+
+Created `README.md` with a dated work-in-progress notice directly below the title. It states that no installable skill exists yet. It follows the reference README's main sections: how it works, example, skill folder, output, setup, scope, and docs.
+
+Confirmed intent, two business groups, separate scores, evidence handling, ranked improvements, and the outreach boundary are described. Required inputs, research limits and tooling, scoring and ranking rules, packaging, setup, output formats, technical audit boundaries, and licensing remain placeholders. The example is labelled as illustrative rather than a completed skill run. Only existing project files are linked.
+
+README verification: Read the saved draft, checked its project tree against the actual files, confirmed the question table still has 32 rows, and ran the README skill's mechanical check. It reported no broken relative links. The dated work-in-progress notice is directly below the title. Placeholders are intentional and required by Maksim. No installation or audit command is claimed to work because the skill is not implemented.
+
+### Public repository preparation, 2026-11-29
+
+Maksim requested a public repository under the Automatify GitHub organisation and a push of the project. He also requested moving exploration evidence into a Git-ignored `.local` folder.
+
+Moved `evidence/` to `.local/evidence/`. The existing `.gitignore` already excludes `.local/`. Updated the README and current evidence references. Public project documents remain at the repository root. Local screenshots are excluded from publication.
+
+GitHub organisation confirmed: `Automatify-Pty-Ltd`. Intended public repository: `Automatify-Pty-Ltd/odoo-opportunity-scout`.

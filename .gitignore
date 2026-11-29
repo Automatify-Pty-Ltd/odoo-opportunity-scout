@@ -1,0 +1,104 @@
+# macOS files
+.DS_Store
+.localized
+__MACOSX/
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100/
+.fseventsd/
+.Spotlight-V100/
+.TemporaryItems/
+.Trashes/
+.AppleDB
+.AppleDesktop
+.apdisk
+
+# Local working files and agent state
+.local/
+.ck/
+.pi/
+.eve/
+.tmp*/
+
+# Secrets, with a shareable example allowed
+.env
+.env.*
+!.env.example
+
+# Logs and runtime data
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+pids/
+*.pid
+*.seed
+*.pid.lock
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Dependencies and package-manager caches
+node_modules/
+jspm_packages/
+bower_components/
+web_modules/
+.npm/
+.pnpm-store/
+.yarn-integrity
+.pnp.*
+.yarn/*
+!.yarn/patches/
+!.yarn/plugins/
+!.yarn/releases/
+!.yarn/sdks/
+!.yarn/versions/
+*.tgz
+
+# Python environments and bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Test coverage and tool caches
+coverage/
+*.lcov
+.nyc_output/
+lib-cov/
+.cache/
+.eslintcache
+.stylelintcache
+.node_repl_history
+*.tsbuildinfo
+.vscode-test/
+
+# Build output and framework caches
+build/
+dist/
+out/
+.output/
+.parcel-cache/
+.next/
+.nuxt/
+.svelte-kit/
+.vite/
+.astro/
+.turbo/
+.temp/
+.vuepress/dist/
+**/.vitepress/dist/
+**/.vitepress/cache/
+.docusaurus/
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# Local service state
+.serverless/
+.fusebox/
+.dynamodb/
+.firebase/
