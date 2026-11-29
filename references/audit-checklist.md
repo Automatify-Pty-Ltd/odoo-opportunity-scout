@@ -57,16 +57,16 @@ Compare current-tool repairs or settings, connections between systems, relevant 
 
 ### Opportunity Score
 
-Score each distinct opportunity on potential business benefit supported by evidence. Effort, cost, and time affect action priority separately; easier work does not receive extra benefit points. Show confidence and its reason separately. Lead with one overall Opportunity Score summarizing the strongest opportunities.
+Score each distinct opportunity on supported potential business benefit. Effort, cost, and time affect action priority separately. Show confidence and its reason separately.
 
 Average the three highest-scoring distinct, supported opportunities. If only one or two are scored, average those; do not pad the set. Show the contributing scores and count, for example `7/10, based on 3 opportunities` from 8, 7, and 6. If none can be scored, report `Not scored` rather than zero.
 
-| Score | Potential benefit | Illustrative example |
+| Score | Potential benefit | Illustrative examples |
 | --- | --- | --- |
 | 1–3 | Small improvement to a limited task | Clarify an instruction that causes occasional customer questions. |
 | 4–6 | Meaningful improvement to recurring work | Remove duplicate order entry that consumes several staff hours each week. |
-| 7–8 | Substantial improvement to a core process | Correct stock updates that repeatedly cause accepted orders to be cancelled. |
-| 9–10 | Exceptional benefit across major operations | Resolve a shared record mismatch causing widespread order, purchasing, and invoicing errors across departments. |
+| 7–8 | Substantial improvement to a core process | Correct stock updates that repeatedly cause accepted orders to be cancelled. Recover completed service work repeatedly missed from invoices because hours and expenses are recorded separately. |
+| 9–10 | Exceptional benefit across major operations | Resolve a shared record mismatch causing widespread order, purchasing, and invoicing errors across departments. Connect customer orders, materials, and production plans to address widespread stoppages, emergency purchases, and late deliveries. |
 
 Examples illustrate scale, not automatic scores. Justify the rating using frequency, people affected, and likely consequences. If benefit cannot be supported, report `Not scored`. Do not count symptoms of one cause separately or include website health in the average.
 
